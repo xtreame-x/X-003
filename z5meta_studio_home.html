@@ -231,6 +231,134 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <aside id="founder" class="lg:col-span-5">
           <div class="rounded-lg overflow-hidden bg-maastricht-blue text-on-maastricht-blue border border-maastricht-slate flex flex-col">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-maastricht-deep">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zem, founder of Z5META, in the studio">
+                <defs>
+                  <linearGradient id="founderBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#001229"/>
+                    <stop offset="55%" stop-color="#001C3D"/>
+                    <stop offset="100%" stop-color="#193152"/>
+                  </linearGradient>
+                  <radialGradient id="founderGlow" cx="50%" cy="36%" r="55%">
+                    <stop offset="0%" stop-color="#7FA0D9" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#7FA0D9" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="monoGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ECF1FF"/>
+                    <stop offset="100%" stop-color="#8EA6D6"/>
+                  </linearGradient>
+                  <pattern id="gridFounder" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none" stroke="#31476A" stroke-width="1" opacity="0.3"/>
+                  </pattern>
+                  <filter id="softBlurF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+                </defs>
+                <rect width="800" height="600" fill="url(#founderBg)"/>
+                <rect width="800" height="600" fill="url(#gridFounder)"/>
+                <circle cx="400" cy="230" r="230" fill="url(#founderGlow)" filter="url(#softBlurF)"/>
+                <g stroke="#7FA0D9" stroke-width="2" opacity="0.55" fill="none">
+                  <path d="M40 40H90M40 40V90"/>
+                  <path d="M760 40H710M760 40V90"/>
+                  <path d="M40 560H90M40 560V510"/>
+                  <path d="M760 560H710M760 560V510"/>
+                </g>
+                <g transform="translate(400 260)">
+                  <circle r="140" fill="none" stroke="#31476A" stroke-width="1.5" opacity="0.55"/>
+                  <circle r="108" fill="none" stroke="#495F83" stroke-width="1" opacity="0.45"/>
+                  <text x="0" y="48" text-anchor="middle" font-family="'Red Hat Display', sans-serif" font-size="160" font-weight="700" fill="url(#monoGrad)">Z</text>
+                </g>
+                <g fill="#7FA0D9" opacity="0.65">
+                  <circle cx="110" cy="130" r="3"/>
+                  <circle cx="150" cy="480" r="3"/>
+                  <circle cx="665" cy="150" r="3"/>
+                  <circle cx="690" cy="470" r="3"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md border-b border-maastricht-slate pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-sm text-on-maastricht-blue" data-design-text-token="headline-sm">Zem</h2>
+                  <p class="font-body text-body-sm text-maastricht-ice" data-design-text-token="body-sm">Founder &amp; Principal Builder, Z5META</p>
+                </div>
+                <span class="font-label text-label-sm px-2.5 py-1 rounded bg-maastricht-slate text-maastricht-tint uppercase" data-design-text-token="label-sm">END-TO-END</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md py-1">
+                  <span class="font-body text-body-sm text-maastricht-tint" data-design-text-token="body-sm">Clash of Super Knights</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-live-bg text-status-live font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md py-1">
+                  <span class="font-body text-body-sm text-maastricht-tint" data-design-text-token="body-sm">Cuga Simulator</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-progress-bg text-status-progress font-label text-label-sm tabular-nums" data-design-text-token="label-sm">90%</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md py-1">
+                  <span class="font-body text-body-sm text-maastricht-tint" data-design-text-token="body-sm">callU</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-maastricht-slate text-maastricht-ice font-label text-label-sm" data-design-text-token="label-sm">Building</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- Technology Stack Strip -->
+    <section aria-label="Core technologies" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase shrink-0" data-design-text-token="label-sm">Production Stack</span>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">Firebase</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">ESP32</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">Kotlin</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">Jetpack Compose</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">Three.js</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">Arduino</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">MongoDB</span>
+          <span class="font-label text-label-md text-maastricht-blue" data-design-text-token="label-md">Render</span>
+          <span class="font-label texting-offset-2 transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Start a project</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 flex flex-col">
+
+    <!-- Hero Section -->
+    <section class="bg-light-surface py-section md:py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-maastricht-tint text-maastricht-blue font-label text-label-md" data-design-text-token="label-md">
+            <span class="w-2 h-2 rounded-full bg-maastricht-blue" aria-hidden="true"></span>
+            INDEPENDENT TECHNOLOGY STUDIO · ZEM
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-maastricht-blue text-balance">Dream. Build. Innovate.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Z5META is the independent technology studio founded by Zem. Web apps, Android apps, games, bots and embedded systems, designed and built end to end.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#projects" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-maastricht-blue text-on-maastricht-blue hover:bg-maastricht-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maastricht-steel focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">View projects</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#founder" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-maastricht-blue hover:bg-maastricht-tint hover:border-maastricht-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maastricht-steel focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Meet the founder</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Founder & Active Builds Card (Maastricht Blue Anchor) -->
+        <aside id="founder" class="lg:col-span-5">
+          <div class="rounded-lg overflow-hidden bg-maastricht-blue text-on-maastricht-blue border border-maastricht-slate flex flex-col">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-maastricht-deep">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwLixpK5iooqEnUoz479B8al9C-Mm1hJ4X0CTQCPZbh9ftPEAJ2FhzUD4CGaMef9mE6_hVBGp3UP26uwmCvfGn-9R-XKRyJX0_qsdntcH_ZTXmdfYiVwqEDENnnKA7fGeHXpY6mg_5zWxibNu_xQcWTyv0-lGdAf_KaEJtElLxlZYBfAKsPa1aWUIYCgTtWKw6xdkWWLVUXtIk5it7d8dYBpuwmjt-pKu4mo-pvRGFsBc4Vg" alt="Zem, founder of Z5META, in the studio" class="w-full h-full object-cover object-top">
             </div>
 
