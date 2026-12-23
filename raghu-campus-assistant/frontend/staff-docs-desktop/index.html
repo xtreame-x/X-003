@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — Raghu Campus Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'success-container': '#D6F5E3',
+        'on-success-container': '#0B4629',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#592D00',
+        'light-error': '#BA1A1A',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-primary': '#004349',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D5C63',
+        'light-secondary-container': '#CBE4E7',
+        'light-on-secondary-container': '#1D3437',
+        'light-surface': '#F8FAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#ECEEEE',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#3F484A',
+        'light-outline-variant': '#BFC8C9',
+      },
+      fontFamily: { 'body': ['"Instrument Sans"', 'sans-serif'], 'mono': ['"Red Hat Mono"', 'monospace'] },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/app/assets/motion.css">
+  <script src="/app/assets/motion.js" defer></script>
+  <script src="/app/assets/widgets.js" defer></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body h-dvh flex flex-col overflow-hidden">
+
+  <!-- Shared Clean Header -->
+  <header class="shrink-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-5 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">school</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="rca-serif text-[16px] font-bold text-light-on-surface leading-tight truncate">Raghu Campus Assistant</span>
+          <span class="hidden sm:block text-[11px] text-light-on-surface-variant truncate">Admin Management Portal</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary view" class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 bg-light-surface-container-low p-1 rounded-md border border-light-outline-variant">
+        <a href="/app/student-chat-desktop/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">forum</span>
+          <span>Chatbot</span>
+        </a>
+        <a href="/app/circular-library/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+          <span>Circulars</span>
+        </a>
+        <a href="/app/notices/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">notifications</span>
+          <span>Info</span>
+          <span data-rca-notice-badge hidden class="rca-notice-dot"></span>
+        </a>
+      </nav>
+
+      <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+        <span id="staff-badge" hidden class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-[12px] font-semibold">
+          <span class="material-symbols-outlined text-[14px]">verified_user</span>
+          <span id="staff-name">Admin</span>
+        </span>
+        <button id="logout-btn" hidden type="button" class="px-2.5 py-1.5 rounded-md border border-light-outline-variant text-[13px] font-medium hover:bg-light-surface-container-low whitespace-nowrap">
+          Sign out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sign In Gate -->
+  <section id="login-view" class="rca-stage flex-1 min-h-0 flex items-center justify-center p-4 overflow-y-auto">
+    <form id="login-form" class="w-full max-w-md p-6 rounded-xl bg-white border border-light-outline-variant flex flex-col gap-4 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+        </div>
+        <div>
+          <h1 class="rca-serif text-[21px] font-bold text-light-on-surface">Admin Sign In</h1>
+          <p class="text-[13px] text-light-on-surface-variant">Manage circulars, complaints, and urgent notices.</p>
+        </div>
+      </div>
+
+      <div id="login-error" hidden class="px-3 py-2 rounded bg-light-error-container text-light-on-error-container text-[13px]"></div>
+
+      <label class="flex flex-col gap-1">
+        <span class="text-[13px] font-semibold text-light-on-surface-variant">Username</span>
+        <input id="login-username" type="text" required autocomplete="username" value="admin" class="px-3.5 py-2.5 rounded-md border border-light-outline-variant text-[15px] focus:outline-none focus:border-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="text-[13px] font-semibold text-light-on-surface-variant">Password</span>
+        <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="px-3.5 py-2.5 rounded-md border border-light-outline-variant text-[15px] focus:outline-none focus:border-light-primary">
+      </label>
+
+      <button type="submit" class="rca-press w-full py-2.5 rounded-md bg-light-primary text-white text-[15px] font-semibold hover:bg-light-primary-container">
+        Sign in as Admin
+      </button>
+    </form>
+  </section>
+
+  <!-- Authenticated Admin Portal -->
+  <main id="dashboard-view" hidden class="rca-stage flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3 overflow-hidden">
+    <!-- Inner Admin Section Tabs -->
+    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-admin-tab="docs" class="admin-tab px-3.5 py-1.5 rounded-md bg-light-primary text-white text-[13px] font-semibold">Documents</button>
+        <button type="button" data-admin-tab="complaints" class="admin-tab px-3.5 py-1.5 rounded-md bg-light-surface-container text-light-on-surface-variant text-[13px] font-semibold">Complaints <span id="cmp-open-count" class="ml-1 font-mono text-[11px]"></span></button>
+        <button type="button" data-admin-tab="notices" class="admin-tab px-3.5 py-1.5 rounded-md bg-light-surface-container text-light-on-surface-variant text-[13px] font-semibold">Notices</button>
+      </div>
+      <div id="toast" hidden class="px-3 py-1 rounded-md bg-success-container text-on-success-container text-[13px] font-medium"></div>
+    </div>
+
+    <!-- TAB 1: Documents -->
+    <section id="panel-docs" class="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden">
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-[13px]">
+          <span id="kb-pill" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-semibold">Live</span>
+          <span id="doc-count" class="font-bold text-[16px] tabular-nums">0</span>
+          <span class="text-light-on-surface-variant">indexed circulars</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="doc-search" type="search" placeholder="Search..." class="w-44 sm:w-56 px-3 py-1.5 rounded-md border border-light-outline-variant text-[13px]">
+          <button id="reindex-all-btn" type="button" class="px-3 py-1.5 rounded-md border border-light-outline-variant text-[13px] font-medium hover:bg-light-surface-container-low">Re-index all</button>
+          <button id="open-upload-btn" type="button" class="rca-press px-3.5 py-1.5 rounded-md bg-light-primary text-white text-[13px] font-semibold">Upload circular</button>
+        </div>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-auto rounded-xl border border-light-outline-variant bg-white">
+        <table class="hidden md:table w-full text-left border-collapse">
+          <thead class="sticky top-0 z-10 bg-light-surface-container-low border-b border-light-outline-variant text-[12px] text-light-on-surface-variant">
+            <tr>
+              <th class="px-4 py-2.5 font-semibold">Document</th>
+              <th class="px-4 py-2.5 font-semibold">Category</th>
+              <th class="px-4 py-2.5 font-semibold">Uploaded By</th>
+              <th class="px-4 py-2.5 font-semibold">Version</th>
+              <th class="px-4 py-2.5 font-semibold">Updated</th>
+              <th class="px-4 py-2.5 font-semibold">Status</th>
+              <th class="px-4 py-2.5 font-semibold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="docs-tbody" class="divide-y divide-light-outline-variant"></tbody>
+        </table>
+        <div id="docs-mobile-cards" class="md:hidden divide-y divide-light-outline-variant"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Complaints Management -->
+    <section id="panel-complaints" hidden class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 pb-3"></section>
+
+    <!-- TAB 3: Push Sudden Notices -->
+    <section id="panel-notices" hidden class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden">
+      <form id="notice-form" class="lg:col-span-5 p-5 rounded-xl bg-white border border-light-outline-variant flex flex-col gap-3 self-start">
+        <h2 class="rca-serif text-[19px] font-bold">Post Sudden Notification</h2>
+        <input id="n-title" type="text" required minlength="3" maxlength="180" placeholder="Announcement title..." class="px-3 py-2 rounded-md border border-light-outline-variant text-[14px]">
+        <textarea id="n-msg" required minlength="5" maxlength="1500" rows="3" placeholder="Short clear message for parents & students..." class="px-3 py-2 rounded-md border border-light-outline-variant text-[14px] resize-none"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="n-sev" class="px-3 py-2 rounded-md border border-light-outline-variant text-[14px]">
+            <option value="info">Info</option>
+            <option value="warning">Warning</option>
+            <option value="urgent">Urgent</option>
+          </select>
+          <select id="n-cat" class="px-3 py-2 rounded-md border border-light-outline-variant text-[14px]">
+            <option value="General">General</option>
+            <option value="Fees">Fees</option>
+            <option value="Exams">Exams</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Timetable">Timetable</option>
+          </select>
+        </div>
+        <button type="submit" class="rca-press py-2.5 rounded-md bg-light-primary text-white text-[14px] font-semibold">Publish Notice</button>
+      </form>
+
+      <div id="admin-notices-list" class="lg:col-span-7 overflow-y-auto flex flex-col gap-3 pr-0.5 pb-3"></div>
+    </section>
+  </main>
+
+  <!-- Upload / Replace Modal -->
+  <div id="upload-modal" hidden class="rca-backdrop fixed inset-0 z-40 bg-black/45 flex items-center justify-center p-3">
+    <form id="upload-form" class="rca-dialog w-full max-w-lg p-5 rounded-xl bg-white border border-light-outline-variant flex flex-col gap-3.5 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 id="modal-title" class="rca-serif text-[20px] font-bold">Upload Official Circular</h2>
+        <button id="close-modal-btn" type="button"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="modal-error" hidden class="px-3 py-2 rounded bg-light-error-container text-light-on-error-container text-[13px]"></div>
+      <label class="flex flex-col gap-1"><span class="text-[13px] font-semibold">File (PDF, DOCX, TXT · max 15 MB)</span><input id="modal-file" type="file" accept=".pdf,.docx,.txt" required class="text-[13px]"></label>
+      <label class="flex flex-col gap-1"><span class="text-[13px] font-semibold">Display Title</span><input id="modal-doc-title" type="text" maxlength="200" class="px-3 py-2 rounded-md border border-light-outline-variant text-[14px]"></label>
+      <label class="flex flex-col gap-1"><span class="text-[13px] font-semibold">Category</span><select id="modal-category" class="px-3 py-2 rounded-md border border-light-outline-variant text-[14px]"><option>Fees</option><option>Timetable</option><option>Certificates</option><option>Hostel</option><option>General</option></select></label>
+      <div class="flex justify-end gap-2"><button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded-md border border-light-outline-variant text-[13px]">Cancel</button><button type="submit" class="px-4 py-2 rounded-md bg-light-primary text-white text-[13px] font-semibold">Upload &amp; Index</button></div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const TOKEN_KEY = 'raghu_staff_jwt';
+      const loginView = document.getElementById('login-view');
+      const dashboardView = document.getElementById('dashboard-view');
+      const logoutBtn = document.getElementById('logout-btn');
+      const staffBadge = document.getElementById('staff-badge');
+      const staffName = document.getElementById('staff-name');
+      const toast = document.getElementById('toast');
+      const tbody = document.getElementById('docs-tbody');
+      const mobileCards = document.getElementById('docs-mobile-cards');
+      const docCount = document.getElementById('doc-count');
+      const kbPill = document.getElementById('kb-pill');
+      const searchInput = document.getElementById('doc-search');
+      const modal = document.getElementById('upload-modal');
+      const modalForm = document.getElementById('upload-form');
+      const modalTitle = document.getElementById('modal-title');
+      const modalErr = document.getElementById('modal-error');
+      const modalFile = document.getElementById('modal-file');
+      const modalDocTitle = document.getElementById('modal-doc-title');
+      const modalCat = document.getElementById('modal-category');
+      let replaceDocId = null;
+      let pollTimer = null;
+
+      const getToken = () => sessionStorage.getItem(TOKEN_KEY) || '';
+      const setToken = (t) => t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY);
+      const fmtDate = (iso) => iso ? new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+
+      function showToast(msg) { toast.textContent = msg; toast.hidden = false; setTimeout(() => { toast.hidden = true; }, 3200); }
+
+      async function authFetch(url, opts = {}) {
+        const res = await fetch(url, Object.assign({}, opts, { headers: Object.assign({}, opts.headers || {}, { Authorization: `Bearer ${getToken()}` }) }));
+        if (res.status === 401) { setToken(''); showLogin(); }
+        return res;
+      }
+
+      function showLogin() { clearTimeout(pollTimer); loginView.hidden = false; dashboardView.hidden = true; logoutBtn.hidden = true; staffBadge.hidden = true; }
+      function showDashboard(user) {
+        loginView.hidden = true; dashboardView.hidden = false; logoutBtn.hidden = false; staffBadge.hidden = false;
+        staffName.textContent = user ? user.display_name : 'Admin';
+        loadDocs(); loadComplaints(); loadAdminNotices();
+      }
+
+      function statusBadge(st) {
+        const s = document.createElement('span');
+        s.className = 'text-[12px] px-2.5 py-0.5 rounded-full font-medium ' + (st === 'indexed' ? 'bg-success-container text-on-success-container' : st === 'failed' ? 'bg-light-error-container text-light-on-error-container' : 'bg-warning-container text-on-warning-container');
+        s.textContent = st;
+        return s;
+      }
+
+      async function loadDocs() {
+        const qs = searchInput.value.trim() ? `?search=${encodeURIComponent(searchInput.value.trim())}` : '';
+        const [dRes, hRes] = await Promise.all([authFetch(`/api/documents${qs}`), fetch('/api/kb/health')]);
+        if (!dRes.ok) return;
+        const data = await dRes.json();
+        const health = await hRes.json();
+        docCount.textContent = String(health.indexed_documents);
+        kbPill.textContent = health.status === 'syncing' ? 'Syncing' : 'Live';
+        tbody.innerHTML = ''; mobileCards.innerHTML = '';
+        let poll = health.syncing_documents > 0;
+
+        data.items.forEach((doc) => {
+          if (doc.sync_status === 'queued' || doc.sync_status === 'syncing') poll = true;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low text-[13px]';
+          tr.innerHTML = `<td class="px-4 py-3 font-medium"></td><td class="px-4 py-3"></td><td class="px-4 py-3 text-light-on-surface-variant"></td><td class="px-4 py-3 font-mono text-[12px]"></td><td class="px-4 py-3 font-mono text-[12px] whitespace-nowrap"></td><td class="px-4 py-3"></td><td class="px-4 py-3 text-right whitespace-nowrap"></td>`;
+          const tds = tr.querySelectorAll('td');
+          tds[0].textContent = doc.filename;
+          tds[1].textContent = doc.category;
+          tds[2].textContent = doc.uploaded_by;
+          tds[3].textContent = `v${doc.version}`;
+          tds[4].textContent = fmtDate(doc.updated_at);
+          tds[5].appendChild(statusBadge(doc.sync_status));
+          const rBtn = document.createElement('button'); rBtn.className = 'text-light-primary font-semibold mr-3 hover:underline'; rBtn.textContent = 'Replace'; rBtn.addEventListener('click', () => openModal(doc));
+          const dBtn = document.createElement('button'); dBtn.className = 'text-light-error hover:underline'; dBtn.textContent = 'Archive'; dBtn.addEventListener('click', async () => { if (!confirm(`Archive ${doc.filename}?`)) return; await authFetch(`/api/documents/${doc.id}`, { method: 'DELETE' }); loadDocs(); });
+          tds[6].append(rBtn, dBtn);
+          tbody.appendChild(tr);
+
+          const mc = document.createElement('div');
+          mc.className = 'p-3.5 flex flex-col gap-1.5';
+          const top = document.createElement('div'); top.className = 'flex justify-between gap-2';
+          const nm = document.createElement('span'); nm.className = 'font-semibold text-[14px] truncate'; nm.textContent = doc.filename;
+          top.append(nm, statusBadge(doc.sync_status));
+          const meta = document.createElement('div'); meta.className = 'text-[12px] text-light-on-surface-variant'; meta.textContent = `${doc.category} · by ${doc.uploaded_by} · ${fmtDate(doc.updated_at)}`;
+          mc.append(top, meta);
+          mobileCards.appendChild(mc);
+        });
+        clearTimeout(pollTimer);
+        if (poll) pollTimer = setTimeout(loadDocs, 1200);
+      }
+
+      async function loadComplaints() {
+        const res = await authFetch('/api/complaints');
+        if (!res.ok) return;
+        const data = await res.json();
+        const openCount = data.items.filter((c) => c.status !== 'resolved').length;
+        document.getElementById('cmp-open-count').textContent = openCount ? `(${openCount})` : '';
+        const panel = document.getElementById('panel-complaints');
+        panel.innerHTML = '';
+        if (!data.items.length) { panel.innerHTML = '<div class="p-6 bg-white rounded-xl border border-light-outline-variant text-[14px]">No complaints raised yet.</div>'; return; }
+        data.items.forEach((c) => {
+          const card = document.createElement('article');
+          card.className = 'p-4 rounded-xl bg-white border border-light-outline-variant flex flex-col gap-2';
+          const top = document.createElement('div'); top.className = 'flex flex-wrap justify-between gap-2 items-center';
+          const title = document.createElement('div');
+          title.className = 'flex flex-wrap items-center gap-2';
+          const refSpan = document.createElement('span');
+          refSpan.className = 'font-mono text-[12px] text-light-primary font-bold';
+          refSpan.textContent = c.reference_code;
+          const subjSpan = document.createElement('span');
+          subjSpan.className = 'rca-serif text-[17px] font-bold';
+          subjSpan.textContent = c.subject;
+          const vBadge = document.createElement('span');
+          vBadge.className = c.verification_status === 'otp_verified'
+            ? 'text-[11px] px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-semibold'
+            : 'text-[11px] px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-semibold';
+          vBadge.textContent = c.verification_status === 'otp_verified'
+            ? `OTP Verified (${c.verified_email_masked || 'gmail'})`
+            : 'Genuine · Anonymous';
+          title.append(refSpan, subjSpan, vBadge);
+          const sel = document.createElement('select');
+          sel.className = 'px-2.5 py-1 rounded border border-light-outline-variant text-[13px]';
+          ['open', 'in_progress', 'resolved'].forEach((st) => {
+            const o = document.createElement('option'); o.value = st; o.textContent = st.replace('_', ' '); if (c.status === st) o.selected = true; sel.appendChild(o);
+          });
+          sel.addEventListener('change', async () => {
+            await authFetch(`/api/complaints/${c.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: sel.value, admin_note: noteInput.value }) });
+            showToast(`Updated ${c.reference_code}`); loadComplaints();
+          });
+          top.append(title, sel);
+          const desc = document.createElement('p'); desc.className = 'text-[14px] text-light-on-surface-variant'; desc.textContent = c.description;
+          const foot = document.createElement('div'); foot.className = 'flex gap-2 items-center';
+          const noteInput = document.createElement('input'); noteInput.type = 'text'; noteInput.value = c.admin_note || ''; noteInput.placeholder = 'Management note...'; noteInput.className = 'flex-1 px-3 py-1.5 rounded border border-light-outline-variant text-[13px]';
+          const saveBtn = document.createElement('button'); saveBtn.type = 'button'; saveBtn.className = 'px-3 py-1.5 rounded bg-light-primary text-white text-[12px] font-semibold'; saveBtn.textContent = 'Save note';
+          saveBtn.addEventListener('click', async () => {
+            await authFetch(`/api/complaints/${c.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: sel.value, admin_note: noteInput.value }) });
+            showToast('Note saved.');
+          });
+          foot.append(noteInput, saveBtn);
+          card.append(top, desc, foot);
+          panel.appendChild(card);
+        });
+      }
+
+      async function loadAdminNotices() {
+        const res = await fetch('/api/notices');
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = document.getElementById('admin-notices-list');
+        list.innerHTML = '';
+        data.items.forEach((n) => {
+          const card = document.createElement('article');
+          card.className = 'p-4 rounded-xl bg-white border border-light-outline-variant flex items-start justify-between gap-3';
+          const info = document.createElement('div');
+          const h = document.createElement('h3'); h.className = 'rca-serif text-[17px] font-bold'; h.textContent = `[${n.severity.toUpperCase()}] ${n.title}`;
+          const p = document.createElement('p'); p.className = 'text-[14px] text-light-on-surface-variant mt-1'; p.textContent = n.message;
+          info.append(h, p);
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'text-light-error text-[13px] font-semibold shrink-0 hover:underline'; del.textContent = 'Remove';
+          del.addEventListener('click', async () => { await authFetch(`/api/notices/${n.id}`, { method: 'DELETE' }); loadAdminNotices(); if (window.RCAWidgets) window.RCAWidgets.refreshNoticeBadges(); });
+          card.append(info, del);
+          list.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-admin-tab');
+          document.querySelectorAll('.admin-tab').forEach((b) => {
+            b.className = b === btn
+              ? 'admin-tab px-3.5 py-1.5 rounded-md bg-light-primary text-white text-[13px] font-semibold'
+              : 'admin-tab px-3.5 py-1.5 rounded-md bg-light-surface-container text-light-on-surface-variant text-[13px] font-semibold';
+          });
+          document.getElementById('panel-docs').hidden = tab !== 'docs';
+          document.getElementById('panel-complaints').hidden = tab !== 'complaints';
+          document.getElementById('panel-notices').hidden = tab !== 'notices';
+        });
+      });
+
+      document.getElementById('notice-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const r = await authFetch('/api/notices', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: document.getElementById('n-title').value.trim(),
+            message: document.getElementById('n-msg').value.trim(),
+            severity: document.getElementById('n-sev').value,
+            category: document.getElementById('n-cat').value,
+          }),
+        });
+        if (r.ok) { e.target.reset(); showToast('Notice published live.'); loadAdminNotices(); if (window.RCAWidgets) window.RCAWidgets.refreshNoticeBadges(); }
+      });
+
+      function openModal(doc = null) {
+        modalErr.hidden = true; modalForm.reset(); replaceDocId = doc ? doc.id : null;
+        modalTitle.textContent = doc ? `Replace: ${doc.filename}` : 'Upload Official Circular';
+        if (doc) { modalCat.value = doc.category; modalDocTitle.value = doc.title; }
+        if (window.RCAMotion) window.RCAMotion.openModal(modal); else modal.hidden = false;
+      }
+      const closeModal = () => window.RCAMotion ? window.RCAMotion.closeModal(modal) : (modal.hidden = true);
+
+      document.getElementById('open-upload-btn').addEventListener('click', () => openModal());
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('reindex-all-btn').addEventListener('click', async () => { const r = await authFetch('/api/kb/reindex-all', { method: 'POST' }); if (r.ok) { showToast('Re-index queued.'); loadDocs(); } });
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); modalErr.hidden = true;
+        if (!modalFile.files.length) return;
+        const fd = new FormData(); fd.append('file', modalFile.files[0]); fd.append('category', modalCat.value); if (modalDocTitle.value.trim()) fd.append('title', modalDocTitle.value.trim());
+        const r = await authFetch(replaceDocId ? `/api/documents/${replaceDocId}/replace` : '/api/documents/upload', { method: 'POST', body: fd });
+        if (!r.ok) { const d = await r.json().catch(() => ({})); modalErr.textContent = d.detail || 'Upload failed'; modalErr.hidden = false; return; }
+        closeModal(); showToast('Circular uploaded & indexing.'); loadDocs();
+      });
+      searchInput.addEventListener('input', loadDocs);
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault(); const errEl = document.getElementById('login-error'); errEl.hidden = true;
+        const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: document.getElementById('login-username').value.trim(), password: document.getElementById('login-password').value }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { errEl.textContent = d.detail || 'Sign-in failed.'; errEl.hidden = false; return; }
+        setToken(d.access_token); showDashboard(d.user);
+      });
+      logoutBtn.addEventListener('click', () => { setToken(''); showLogin(); });
+
+      if (getToken()) authFetch('/api/auth/me').then(async (r) => { if (r.ok) showDashboard(await r.json()); else showLogin(); });
+      else showLogin();
+    })();
+  </script>
+</body>
+</html>

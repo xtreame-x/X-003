@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Chatbot — Raghu Campus Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'success-container': '#D6F5E3',
+        'on-success-container': '#0B4629',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#592D00',
+        'light-primary': '#004349',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D5C63',
+        'light-secondary-container': '#CBE4E7',
+        'light-on-secondary-container': '#1D3437',
+        'light-error': '#BA1A1A',
+        'light-surface': '#F8FAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#ECEEEE',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#3F484A',
+        'light-outline-variant': '#BFC8C9',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      fontFamily: {
+        'headline': ['"Source Serif 4"', 'Georgia', 'serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/app/assets/motion.css">
+  <script src="/app/assets/motion.js" defer></script>
+  <script src="/app/assets/widgets.js" defer></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body h-dvh flex flex-col overflow-hidden">
+
+  <!-- Shared Clean Header: Chatbot | Circulars | Info  +  Complaint & Admin Login -->
+  <header class="shrink-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-5 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="rca-serif text-[16px] font-bold text-light-on-surface leading-tight truncate">Raghu Campus Assistant</span>
+          <span class="hidden sm:block text-[11px] text-light-on-surface-variant truncate">Raghu Institute of Science &amp; Technology</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary view" class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 bg-light-surface-container-low p-1 rounded-md border border-light-outline-variant">
+        <a href="/app/student-chat-desktop/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">forum</span>
+          <span>Chatbot</span>
+        </a>
+        <a href="/app/circular-library/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+          <span>Circulars</span>
+        </a>
+        <a href="/app/notices/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">notifications</span>
+          <span>Info</span>
+          <span data-rca-notice-badge hidden class="rca-notice-dot"></span>
+        </a>
+      </nav>
+
+      <div class="order-2 md:order-3 flex items-center gap-1.5 shrink-0">
+        <button type="button" data-rca-open-complaint class="rca-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:text-on-warning-container text-[13px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">report_problem</span>
+          <span class="hidden sm:inline">Raise Complaint</span>
+        </button>
+        <a href="/app/staff-docs-desktop/index.html" class="rca-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container hover:opacity-90 text-[13px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+          <span class="hidden sm:inline">Admin Login</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Viewport-Fit Workspace -->
+  <main class="rca-stage flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-2 sm:px-4 lg:px-5 py-2 sm:py-3 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 overflow-hidden">
+
+    <!-- Left Context Rail -->
+    <aside class="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col gap-3 h-full min-h-0 overflow-y-auto rca-clean-scroll">
+      <article class="shrink-0 p-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2.5">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="rca-serif text-[17px] font-bold text-light-on-surface">24/7 Helpdesk</h2>
+          <span class="text-[12px] font-medium px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">En + తెలుగు</span>
+        </header>
+        <p class="text-[14px] text-light-on-surface-variant leading-relaxed">
+          Ask in English, Telugu, or Tenglish. Hover or click any source badge to verify the exact line from official circulars.
+        </p>
+        <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5 text-[13px]">
+          <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-primary">verified_user</span><span>No Aadhaar or student login stored</span></div>
+          <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-light-primary">fact_check</span><span>Every reply cites the official text</span></div>
+        </div>
+        <button type="button" data-rca-open-complaint class="rca-press mt-1 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-md bg-warning-container text-on-warning-container text-[13px] font-semibold hover:opacity-90">
+          <span class="material-symbols-outlined text-[16px]">report_problem</span>
+          <span>Report an issue / Complaint</span>
+        </button>
+      </article>
+
+      <article class="flex-1 min-h-0 p-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2.5 overflow-hidden">
+        <header class="shrink-0 flex items-center justify-between gap-2">
+          <h2 class="rca-serif text-[17px] font-bold text-light-on-surface">Active Circulars</h2>
+          <span id="circular-count" class="font-mono text-[12px] text-light-on-surface-variant">…</span>
+        </header>
+        <ul id="active-circulars-list" class="flex-1 min-h-0 overflow-y-auto rca-clean-scroll flex flex-col gap-1.5"></ul>
+        <a href="/app/circular-library/index.html" class="shrink-0 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-md border border-light-outline-variant text-[13px] font-semibold text-light-primary hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[16px]">grid_view</span>
+          <span>Open full PDF gallery</span>
+        </a>
+      </article>
+    </aside>
+
+    <!-- Right Chat Panel -->
+    <section class="lg:col-span-8 xl:col-span-9 h-full min-h-0 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col overflow-hidden">
+      <div class="shrink-0 px-4 sm:px-5 py-2.5 border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h1 class="rca-serif text-[19px] font-bold text-light-on-surface leading-tight truncate">Campus Office Bot</h1>
+            <span id="kb-status-line" class="text-[12px] text-light-on-surface-variant truncate">Answers strictly from official Raghu circulars</span>
+          </div>
+        </div>
+        <button id="clear-chat-btn" type="button" class="rca-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low whitespace-nowrap text-[13px] font-medium">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>
+          <span>New chat</span>
+        </button>
+      </div>
+
+      <!-- Inner Scrollable Thread (bigger readable serif replies!) -->
+      <div id="chat-thread" class="flex-1 min-h-0 p-3 sm:p-5 flex flex-col gap-4 overflow-y-auto rca-clean-scroll">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[17px]">smart_toy</span>
+          </div>
+          <article class="max-w-2xl px-4 py-3 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+            <p class="rca-serif text-[16.5px] leading-relaxed text-light-on-surface">
+              Namaskaram! Ask me anything about tuition fees, exam timetables, Bonafide/TC certificates, or hostel rules in English, Telugu, or Tenglish. Hover any source pill below a reply to check the exact quoted circular line.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pinned Composer -->
+      <div class="shrink-0 p-3 border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-query="Fee last date eppudu? Late fee entha padutundi?" class="quick-chip shrink-0 px-3 py-1.5 rounded-full bg-white text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container text-[13px] font-medium">Fee date eppudu?</button>
+          <button type="button" data-query="హాస్టల్ రూల్స్ ఏంటి? Night gate closing time?" class="quick-chip shrink-0 px-3 py-1.5 rounded-full bg-white text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container text-[13px] font-medium">హాస్టల్ gate time</button>
+          <button type="button" data-query="Exam timetable eppudu start avutundi?" class="quick-chip shrink-0 px-3 py-1.5 rounded-full bg-white text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container text-[13px] font-medium">Exam timetable</button>
+          <button type="button" data-query="How to apply for Bonafide certificate?" class="quick-chip shrink-0 px-3 py-1.5 rounded-full bg-white text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container text-[13px] font-medium">Bonafide certificate</button>
+          <button type="button" data-query="Bus pass renewal cost entha?" class="quick-chip shrink-0 px-3 py-1.5 rounded-full bg-white text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container text-[13px] font-medium">Bus pass (unknown)</button>
+          <button type="button" data-query="Can you check my scholarship status with my Aadhaar number?" class="quick-chip shrink-0 px-3 py-1.5 rounded-full bg-white text-light-on-surface border border-light-outline-variant hover:bg-warning-container text-[13px] font-medium">Aadhaar test</button>
+        </div>
+
+        <form id="chat-form" class="flex items-center gap-2">
+          <input id="chat-input" type="text" maxlength="1000" placeholder="Ask in English, తెలుగు, or Tenglish..." class="flex-1 min-w-0 px-4 py-2.5 rounded-md bg-white border border-light-outline-variant text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary">
+          <button id="send-btn" type="submit" class="rca-press inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-semibold hover:bg-light-primary-container shrink-0 disabled:opacity-50">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            <span class="hidden sm:inline text-[14px]">Ask</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Large Serif Document Preview Modal -->
+  <div id="preview-modal" hidden class="rca-backdrop fixed inset-0 z-40 bg-black/55 flex items-center justify-center p-2 sm:p-4">
+    <div class="rca-dialog w-full max-w-4xl h-[92dvh] rounded-xl bg-white border border-light-outline-variant flex flex-col overflow-hidden">
+      <div class="shrink-0 px-5 py-3.5 border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="pv-title" class="rca-serif text-[20px] sm:text-[22px] font-bold text-light-on-surface truncate">Official Circular</h2>
+          <p id="pv-meta" class="text-[13px] text-light-on-surface-variant truncate mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="pv-open" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-light-outline-variant text-[13px] font-medium hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[17px]">open_in_new</span>
+            <span>Open</span>
+          </a>
+          <a id="pv-dl" href="#" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-md bg-light-primary text-white text-[13px] font-semibold">
+            <span class="material-symbols-outlined text-[17px]">download</span>
+            <span class="hidden sm:inline">Download</span>
+          </a>
+          <button id="pv-close" type="button" aria-label="Close preview" class="p-1.5 rounded-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]">close</span>
+          </button>
+        </div>
+      </div>
+      <div id="pv-body" class="flex-1 min-h-0 bg-light-surface-container-low overflow-hidden flex flex-col"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const thread = document.getElementById('chat-thread');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('send-btn');
+      const clearBtn = document.getElementById('clear-chat-btn');
+      const listEl = document.getElementById('active-circulars-list');
+      const countEl = document.getElementById('circular-count');
+      const kbLine = document.getElementById('kb-status-line');
+
+      const pvModal = document.getElementById('preview-modal');
+      const pvTitle = document.getElementById('pv-title');
+      const pvMeta = document.getElementById('pv-meta');
+      const pvOpen = document.getElementById('pv-open');
+      const pvDl = document.getElementById('pv-dl');
+      const pvBody = document.getElementById('pv-body');
+
+      const ICON_BY_CAT = { Fees: 'payments', Timetable: 'calendar_month', Certificates: 'workspace_premium', Hostel: 'apartment', General: 'description' };
+
+      const formatShortDate = (iso) => iso ? new Date(iso).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }) : '';
+      const formatDateTime = (iso) => iso ? new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function highlightExcerpt(excerpt, query) {
+        let safe = escapeHtml(excerpt);
+        const terms = Array.from(new Set(
+          (query || '').toLowerCase().split(/[^\w\u0C00-\u0C7F]+/).filter((t) => t.length >= 3)
+        )).slice(0, 8);
+        terms.forEach((term) => {
+          const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          safe = safe.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+        });
+        return safe;
+      }
+
+      async function openPreview(docId) {
+        pvTitle.textContent = 'Loading circular…';
+        pvMeta.textContent = '';
+        pvBody.innerHTML = '<div class="p-8 text-[16px] text-light-on-surface-variant">Opening preview…</div>';
+        if (window.RCAMotion) window.RCAMotion.openModal(pvModal);
+        else pvModal.hidden = false;
+        try {
+          const res = await fetch(`/api/documents/${docId}/preview`);
+          if (!res.ok) throw new Error('Unavailable');
+          const d = await res.json();
+          pvTitle.textContent = d.title || d.filename;
+          pvMeta.textContent = `By ${d.uploaded_by_name} · ${formatDateTime(d.updated_at)} · ${d.page_count} page(s)`;
+          pvOpen.href = d.inline_url;
+          pvDl.href = d.download_url;
+          pvBody.innerHTML = '';
+          if (d.pages && d.pages.length) {
+            const wrap = document.createElement('div');
+            wrap.className = 'flex-1 overflow-y-auto p-4 sm:p-8';
+            d.pages.forEach((p, idx) => {
+              const card = document.createElement('article');
+              card.className = 'max-w-3xl mx-auto bg-white p-6 sm:p-9 rounded-xl border border-light-outline-variant shadow-sm rca-doc-reader mb-5';
+              (p.text || '').split(/\r?\n/).forEach((raw) => {
+                const line = raw.trim();
+                if (!line || line.toLowerCase().startsWith('official knowledge base document')) return;
+                if (line.toLowerCase() === (d.title || '').toLowerCase() && idx === 0) return;
+                if (/^(Section|Sec\.?|Clause|Rule)\s+\d+/i.test(line)) {
+                  const h = document.createElement('h3');
+                  h.textContent = line;
+                  card.appendChild(h);
+                } else {
+                  const para = document.createElement('p');
+                  para.textContent = line;
+                  card.appendChild(para);
+                }
+              });
+              wrap.appendChild(card);
+            });
+            pvBody.appendChild(wrap);
+          } else if (d.is_pdf) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `${d.inline_url}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
+            iframe.className = 'w-full h-full border-0';
+            iframe.title = d.title;
+            pvBody.appendChild(iframe);
+          }
+        } catch (err) {
+          pvBody.innerHTML = '<div class="p-8 text-[16px] text-light-error">Could not load preview for this circular.</div>';
+        }
+      }
+
+      function closePvModal() {
+        if (window.RCAMotion) window.RCAMotion.closeModal(pvModal, () => { pvBody.innerHTML = ''; });
+        else { pvModal.hidden = true; pvBody.innerHTML = ''; }
+      }
+      document.getElementById('pv-close').addEventListener('click', closePvModal);
+      pvModal.addEventListener('click', (e) => { if (e.target === pvModal) closePvModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pvModal.hidden) closePvModal(); });
+
+      async function loadActiveCirculars() {
+        if (window.RCAMotion) window.RCAMotion.renderSidebarSkeletons(listEl, 6);
+        try {
+          const [docsRes, healthRes] = await Promise.all([
+            fetch('/api/documents/public?sort=newest'),
+            fetch('/api/kb/health'),
+          ]);
+          const data = await docsRes.json();
+          const health = await healthRes.json();
+          countEl.textContent = `${data.total} indexed`;
+          kbLine.textContent = `Answers strictly from ${health.indexed_documents} indexed official circular(s)`;
+          listEl.innerHTML = '';
+
+          data.items.forEach((doc, idx) => {
+            const li = document.createElement('li');
+            li.className = 'rca-reveal';
+            li.style.setProperty('--rca-i', String(Math.min(idx, 10)));
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rca-press w-full flex items-center justify-between gap-2 p-2 rounded bg-light-surface-container-low hover:bg-light-secondary-container text-left';
+            const left = document.createElement('div');
+            left.className = 'flex items-center gap-2 min-w-0';
+            const ic = document.createElement('span');
+            ic.className = 'material-symbols-outlined text-[16px] text-light-primary shrink-0';
+            ic.textContent = ICON_BY_CAT[doc.category] || 'description';
+            const nm = document.createElement('span');
+            nm.className = 'text-[13px] text-light-on-surface truncate';
+            nm.textContent = doc.title || doc.filename;
+            left.append(ic, nm);
+            const dt = document.createElement('span');
+            dt.className = 'font-mono text-[11px] text-light-on-surface-variant shrink-0';
+            dt.textContent = formatShortDate(doc.updated_at);
+            btn.append(left, dt);
+            btn.addEventListener('click', () => openPreview(doc.id));
+            li.appendChild(btn);
+            listEl.appendChild(li);
+          });
+        } catch (err) {
+          countEl.textContent = 'Offline';
+          listEl.innerHTML = '<li class="text-[13px] text-light-error p-2">Backend unreachable.</li>';
+        }
+      }
+
+      function addUserBubble(text) {
+        const wrap = document.createElement('div');
+        wrap.className = 'rca-msg flex justify-end';
+        const box = document.createElement('div');
+        box.className = 'max-w-[85%] sm:max-w-lg px-4 py-2.5 rounded-xl bg-light-primary text-white';
+        const p = document.createElement('p');
+        p.className = 'text-[15.5px] leading-relaxed';
+        p.textContent = text;
+        box.appendChild(p);
+        wrap.appendChild(box);
+        thread.appendChild(wrap);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      function addBotLoading() {
+        const wrap = document.createElement('div');
+        wrap.className = 'rca-msg flex items-start gap-3';
+        wrap.innerHTML = '<div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[17px]">smart_toy</span></div><article class="px-4 py-3 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2 text-[14px] text-light-on-surface-variant"><span class="rca-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>Checking circulars</span></article>';
+        thread.appendChild(wrap);
+        thread.scrollTop = thread.scrollHeight;
+        return wrap;
+      }
+
+      function renderBotReply(res, originalQuery) {
+        const wrap = document.createElement('div');
+        wrap.className = 'rca-msg flex items-start gap-3';
+        const avatar = document.createElement('div');
+        avatar.className = 'w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 mt-0.5';
+        avatar.innerHTML = '<span class="material-symbols-outlined text-[17px]">smart_toy</span>';
+
+        const card = document.createElement('article');
+        if (res.fallback) {
+          card.className = 'max-w-[88%] sm:max-w-2xl p-4 rounded-xl bg-warning-container border border-light-outline-variant flex flex-col gap-1.5';
+          const hdr = document.createElement('div');
+          hdr.className = 'flex items-center gap-2 text-on-warning-container';
+          const ic = document.createElement('span');
+          ic.className = 'material-symbols-outlined text-[18px] shrink-0';
+          ic.textContent = res.privacy_blocked ? 'shield' : 'info';
+          const title = document.createElement('span');
+          title.className = 'rca-serif text-[17px] font-bold';
+          title.textContent = res.fallback_headline || 'Please contact the office.';
+          hdr.append(ic, title);
+          const p = document.createElement('p');
+          p.className = 'text-[14.5px] leading-relaxed text-on-warning-container';
+          p.textContent = res.answer;
+          card.append(hdr, p);
+        } else {
+          card.className = 'max-w-[88%] sm:max-w-2xl p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3';
+          const p = document.createElement('p');
+          p.className = 'rca-serif text-[16.5px] leading-relaxed text-light-on-surface';
+          p.textContent = res.answer;
+          card.appendChild(p);
+
+          if (Array.isArray(res.citations) && res.citations.length) {
+            const chipRow = document.createElement('div');
+            chipRow.className = 'flex flex-wrap items-center gap-2';
+            res.citations.forEach((cit) => {
+              const citWrap = document.createElement('div');
+              citWrap.className = 'rca-cit-wrap';
+
+              const pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = 'rca-press inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-[13px] font-medium hover:bg-[#b5d6da]';
+              pill.innerHTML = '<span class="material-symbols-outlined text-[15px]">description</span>';
+              const lbl = document.createElement('span');
+              lbl.textContent = cit.label;
+              pill.appendChild(lbl);
+              pill.addEventListener('click', () => openPreview(cit.document_id));
+
+              // Hovercard showing exact source quote with highlighted matched words
+              const hc = document.createElement('div');
+              hc.className = 'rca-hovercard';
+              const head = document.createElement('div');
+              head.className = 'flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-light-outline-variant';
+              const hTitle = document.createElement('span');
+              hTitle.className = 'text-[12px] font-bold text-light-primary truncate';
+              hTitle.textContent = cit.title || cit.filename;
+              const hBadge = document.createElement('span');
+              hBadge.className = 'font-mono text-[11px] px-1.5 py-0.5 rounded bg-success-container text-on-success-container shrink-0';
+              hBadge.textContent = cit.section_label || (cit.page_number ? `Page ${cit.page_number}` : 'Verified');
+              head.append(hTitle, hBadge);
+
+              const quote = document.createElement('p');
+              quote.className = 'rca-serif text-[13.5px] leading-relaxed text-light-on-surface mb-2.5';
+              quote.innerHTML = `“${highlightExcerpt(cit.excerpt || '', originalQuery)}”`;
+
+              const openBtn = document.createElement('button');
+              openBtn.type = 'button';
+              openBtn.className = 'w-full py-1.5 px-2.5 rounded-md bg-light-primary text-white text-[12px] font-semibold hover:bg-[#0D5C63]';
+              openBtn.textContent = 'Open full circular to verify →';
+              openBtn.addEventListener('click', () => openPreview(cit.document_id));
+
+              hc.append(head, quote, openBtn);
+              citWrap.append(pill, hc);
+              chipRow.appendChild(citWrap);
+            });
+            card.appendChild(chipRow);
+          }
+        }
+        wrap.append(avatar, card);
+        thread.appendChild(wrap);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      async function askQuestion(query) {
+        addUserBubble(query);
+        const loadingEl = addBotLoading();
+        sendBtn.disabled = true;
+        try {
+          const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: query }),
+          });
+          loadingEl.remove();
+          if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            renderBotReply({ fallback: true, fallback_headline: response.status === 429 ? 'Please pause briefly.' : 'Please contact the office.', answer: err.detail || 'Could not process your question right now.' }, query);
+            return;
+          }
+          renderBotReply(await response.json(), query);
+        } catch (err) {
+          loadingEl.remove();
+          renderBotReply({ fallback: true, fallback_headline: 'Connection unavailable.', answer: 'Could not reach the backend server.' }, query);
+        } finally {
+          sendBtn.disabled = false;
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = '';
+        askQuestion(val);
+      });
+      document.querySelectorAll('.quick-chip').forEach((btn) => btn.addEventListener('click', () => askQuestion(btn.getAttribute('data-query'))));
+      clearBtn.addEventListener('click', () => {
+        thread.innerHTML = '';
+        renderBotReply({ fallback: false, answer: 'Started a new anonymous chat. Ask about fees, exam timetables, certificates, or hostel rules.', citations: [] }, '');
+      });
+
+      loadActiveCirculars();
+    })();
+  </script>
+</body>
+</html>

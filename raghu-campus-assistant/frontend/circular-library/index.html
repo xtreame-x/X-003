@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circulars Library — Raghu Campus Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'success-container': '#D6F5E3',
+        'on-success-container': '#0B4629',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#592D00',
+        'light-primary': '#004349',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D5C63',
+        'light-secondary-container': '#CBE4E7',
+        'light-on-secondary-container': '#1D3437',
+        'light-error': '#BA1A1A',
+        'light-surface': '#F8FAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#ECEEEE',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#3F484A',
+        'light-outline-variant': '#BFC8C9',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      fontFamily: {
+        'headline': ['"Source Serif 4"', 'Georgia', 'serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/app/assets/motion.css">
+  <script src="/app/assets/motion.js" defer></script>
+  <script src="/app/assets/widgets.js" defer></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body h-dvh flex flex-col overflow-hidden">
+
+  <!-- Shared Clean Header: Chatbot | Circulars | Info  +  Complaint & Admin Login -->
+  <header class="shrink-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-5 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="rca-serif text-[16px] font-bold text-light-on-surface leading-tight truncate">Raghu Campus Assistant</span>
+          <span class="hidden sm:block text-[11px] text-light-on-surface-variant truncate">Raghu Institute of Science &amp; Technology</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary view" class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 bg-light-surface-container-low p-1 rounded-md border border-light-outline-variant">
+        <a href="/app/student-chat-desktop/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">forum</span>
+          <span>Chatbot</span>
+        </a>
+        <a href="/app/circular-library/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+          <span>Circulars</span>
+        </a>
+        <a href="/app/notices/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">notifications</span>
+          <span>Info</span>
+          <span data-rca-notice-badge hidden class="rca-notice-dot"></span>
+        </a>
+      </nav>
+
+      <div class="order-2 md:order-3 flex items-center gap-1.5 shrink-0">
+        <button type="button" data-rca-open-complaint class="rca-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:text-on-warning-container text-[13px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">report_problem</span>
+          <span class="hidden sm:inline">Raise Complaint</span>
+        </button>
+        <a href="/app/staff-docs-desktop/index.html" class="rca-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container hover:opacity-90 text-[13px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+          <span class="hidden sm:inline">Admin Login</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Viewport-Fit Content -->
+  <main class="rca-stage flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-3 sm:px-4 lg:px-5 py-3 flex flex-col gap-3 overflow-hidden">
+
+    <!-- Filter, Search & Time Sort Toolbar -->
+    <section class="shrink-0 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-cat="All" class="lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-[13px] font-medium">All</button>
+        <button type="button" data-cat="Fees" class="lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container text-[13px] font-medium">Fees</button>
+        <button type="button" data-cat="Timetable" class="lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container text-[13px] font-medium">Timetable</button>
+        <button type="button" data-cat="Certificates" class="lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container text-[13px] font-medium">Certificates</button>
+        <button type="button" data-cat="Hostel" class="lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container text-[13px] font-medium">Hostel</button>
+        <button type="button" data-cat="General" class="lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container text-[13px] font-medium">General</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="lib-count-pill" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-[12px] font-semibold whitespace-nowrap">…</span>
+        <label class="relative flex-1 sm:w-64">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input id="lib-search" type="search" placeholder="Search circulars..." class="w-full pl-9 pr-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-[14px] focus:outline-none focus:border-light-primary">
+        </label>
+        <select id="lib-sort" aria-label="Sort circulars by time" class="px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-[14px] focus:outline-none focus:border-light-primary shrink-0">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Larger, Readable Unobstructed PDF Front-Page Grid -->
+    <section id="lib-scroll" class="flex-1 min-h-0 overflow-y-auto rca-clean-scroll pb-4">
+      <div id="lib-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5"></div>
+      <div id="lib-empty" hidden class="p-10 text-center text-[16px] text-light-on-surface-variant">
+        No official circulars matched your filter.
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Document Preview Modal (Large Serif Easy Read + Toolbar-Free PDF Toggle) -->
+  <div id="preview-modal" hidden class="rca-backdrop fixed inset-0 z-40 bg-black/55 flex items-center justify-center p-2 sm:p-4">
+    <div class="rca-dialog w-full max-w-4xl h-[92dvh] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col overflow-hidden">
+      <div class="shrink-0 px-5 py-3.5 border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="pv-title" class="rca-serif text-[20px] sm:text-[22px] font-bold text-light-on-surface truncate leading-tight">Official Circular</h2>
+          <p id="pv-meta" class="text-[13px] text-light-on-surface-variant truncate mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="pv-toggle-mode" type="button" hidden class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant text-[13px] font-medium hover:bg-light-surface-container-low whitespace-nowrap">
+            <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+            <span>Original PDF</span>
+          </button>
+          <a id="pv-open" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant text-[13px] font-medium hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[17px]">open_in_new</span>
+            <span>Open</span>
+          </a>
+          <a id="pv-dl" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary text-[13px] font-semibold">
+            <span class="material-symbols-outlined text-[17px]">download</span>
+            <span class="hidden sm:inline">Download</span>
+          </a>
+          <button id="pv-close" type="button" aria-label="Close preview" class="p-1.5 rounded-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]">close</span>
+          </button>
+        </div>
+      </div>
+      <div id="pv-body" class="flex-1 min-h-0 bg-light-surface-container-low overflow-hidden flex flex-col"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('lib-grid');
+      const emptyEl = document.getElementById('lib-empty');
+      const countPill = document.getElementById('lib-count-pill');
+      const searchInput = document.getElementById('lib-search');
+      const sortSelect = document.getElementById('lib-sort');
+
+      const pvModal = document.getElementById('preview-modal');
+      const pvTitle = document.getElementById('pv-title');
+      const pvMeta = document.getElementById('pv-meta');
+      const pvToggle = document.getElementById('pv-toggle-mode');
+      const pvOpen = document.getElementById('pv-open');
+      const pvDl = document.getElementById('pv-dl');
+      const pvBody = document.getElementById('pv-body');
+      let currentPreview = null;
+      let showingRawPdf = false;
+      let activeCat = 'All';
+
+      function fmtDateTime(iso) {
+        if (!iso) return '—';
+        return new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function renderReaderView(preview) {
+        pvBody.innerHTML = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'flex-1 overflow-y-auto p-4 sm:p-8';
+        (preview.pages || []).forEach((p, idx) => {
+          const pageCard = document.createElement('article');
+          pageCard.className = 'max-w-3xl mx-auto bg-light-surface-container-lowest p-6 sm:p-9 rounded-xl border border-light-outline-variant shadow-sm rca-doc-reader mb-5';
+          (p.text || '').split(/\r?\n/).forEach((raw) => {
+            const line = raw.trim();
+            if (!line || line.toLowerCase().startsWith('official knowledge base document')) return;
+            if (line.toLowerCase() === (preview.title || '').toLowerCase() && idx === 0) return;
+            if (/^(Section|Sec\.?|Clause|Rule)\s+\d+/i.test(line)) {
+              const h = document.createElement('h3');
+              h.textContent = line;
+              pageCard.appendChild(h);
+            } else {
+              const para = document.createElement('p');
+              para.textContent = line;
+              pageCard.appendChild(para);
+            }
+          });
+          wrap.appendChild(pageCard);
+        });
+        pvBody.appendChild(wrap);
+      }
+
+      function renderRawPdf(preview) {
+        pvBody.innerHTML = '';
+        const iframe = document.createElement('iframe');
+        iframe.src = `${preview.inline_url}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
+        iframe.className = 'w-full h-full border-0';
+        iframe.title = preview.title;
+        pvBody.appendChild(iframe);
+      }
+
+      pvToggle.addEventListener('click', () => {
+        if (!currentPreview) return;
+        showingRawPdf = !showingRawPdf;
+        if (showingRawPdf) {
+          renderRawPdf(currentPreview);
+          pvToggle.querySelector('span:last-child').textContent = 'Easy Read';
+        } else {
+          renderReaderView(currentPreview);
+          pvToggle.querySelector('span:last-child').textContent = 'Original PDF';
+        }
+      });
+
+      async function openPreview(doc) {
+        pvTitle.textContent = doc.title || doc.filename;
+        pvMeta.textContent = `By ${doc.uploaded_by_name} · ${fmtDateTime(doc.updated_at)} · ${doc.page_count} page(s)`;
+        pvOpen.href = doc.inline_url;
+        pvDl.href = doc.download_url;
+        pvToggle.hidden = true;
+        showingRawPdf = false;
+        pvBody.innerHTML = '<div class="p-8 text-[16px] text-light-on-surface-variant">Loading circular…</div>';
+        if (window.RCAMotion) window.RCAMotion.openModal(pvModal);
+        else pvModal.hidden = false;
+
+        try {
+          const res = await fetch(doc.preview_url);
+          if (!res.ok) throw new Error('Failed');
+          const preview = await res.json();
+          currentPreview = preview;
+          if (preview.pages && preview.pages.length) {
+            renderReaderView(preview);
+            if (preview.is_pdf) {
+              pvToggle.hidden = false;
+              pvToggle.querySelector('span:last-child').textContent = 'Original PDF';
+            }
+          } else if (preview.is_pdf) {
+            renderRawPdf(preview);
+          }
+        } catch (err) {
+          pvBody.innerHTML = '<div class="p-8 text-[16px] text-light-error">Could not load preview. Use Download or Open instead.</div>';
+        }
+      }
+
+      function closePvModal() {
+        if (window.RCAMotion) window.RCAMotion.closeModal(pvModal, () => { pvBody.innerHTML = ''; });
+        else { pvModal.hidden = true; pvBody.innerHTML = ''; }
+      }
+      document.getElementById('pv-close').addEventListener('click', closePvModal);
+      pvModal.addEventListener('click', (e) => { if (e.target === pvModal) closePvModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pvModal.hidden) closePvModal(); });
+
+      async function loadLibrary() {
+        const params = new URLSearchParams({ sort: sortSelect.value });
+        if (activeCat !== 'All') params.set('category', activeCat);
+        if (searchInput.value.trim()) params.set('search', searchInput.value.trim());
+
+        if (window.RCAMotion) window.RCAMotion.renderLibrarySkeletons(grid, 6);
+        emptyEl.hidden = true;
+
+        try {
+          const res = await fetch(`/api/documents/public?${params.toString()}`);
+          const data = await res.json();
+          countPill.textContent = `${data.total} circular${data.total === 1 ? '' : 's'}`;
+          grid.innerHTML = '';
+          emptyEl.hidden = data.items.length > 0;
+
+          data.items.forEach((doc, idx) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.style.setProperty('--rca-i', String(Math.min(idx, 10)));
+            card.className = 'rca-reveal rca-card-hover rca-press group text-left rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+
+            // Clean top badge bar so badges NEVER cover the PDF title!
+            const badgeBar = document.createElement('div');
+            badgeBar.className = 'px-3.5 py-2 bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-2';
+            const catBadge = document.createElement('span');
+            catBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[12px] font-semibold';
+            catBadge.textContent = doc.category;
+            const verBadge = document.createElement('span');
+            verBadge.className = 'font-mono text-[12px] text-light-on-surface-variant';
+            verBadge.textContent = `v${doc.version} · ${doc.page_count} page${doc.page_count === 1 ? '' : 's'}`;
+            badgeBar.append(catBadge, verBadge);
+
+            // Large zoomed-in crisp PDF front-page preview
+            const thumbWrap = document.createElement('div');
+            thumbWrap.className = 'relative w-full aspect-[68/54] bg-white border-b border-light-outline-variant overflow-hidden';
+            const img = document.createElement('img');
+            img.src = `${doc.thumbnail_url}&z=2`;
+            img.alt = `Front page preview of ${doc.title}`;
+            img.loading = 'lazy';
+            img.className = 'w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-200';
+            if (window.RCAMotion) window.RCAMotion.wireThumbFade(img);
+            thumbWrap.appendChild(img);
+
+            // Readable serif title + uploader & exact date/time
+            const body = document.createElement('div');
+            body.className = 'p-4 flex flex-col gap-1.5 flex-1';
+
+            const title = document.createElement('h2');
+            title.className = 'rca-serif text-[18px] font-bold text-light-on-surface line-clamp-2 leading-snug';
+            title.textContent = doc.title || doc.filename;
+
+            const who = document.createElement('div');
+            who.className = 'flex items-center gap-1.5 text-[13px] text-light-on-surface-variant mt-auto pt-1.5';
+            const whoIcon = document.createElement('span');
+            whoIcon.className = 'material-symbols-outlined text-[16px] text-light-primary shrink-0';
+            whoIcon.textContent = 'person';
+            const whoTxt = document.createElement('span');
+            whoTxt.className = 'truncate font-medium';
+            whoTxt.textContent = doc.uploaded_by_name;
+            who.append(whoIcon, whoTxt);
+
+            const when = document.createElement('div');
+            when.className = 'flex items-center justify-between gap-2 text-[12px] font-mono text-light-on-surface-variant';
+            const whenTxt = document.createElement('span');
+            whenTxt.className = 'truncate';
+            whenTxt.textContent = fmtDateTime(doc.updated_at);
+            const readHint = document.createElement('span');
+            readHint.className = 'text-light-primary font-sans font-semibold shrink-0 group-hover:underline';
+            readHint.textContent = 'Read →';
+            when.append(whenTxt, readHint);
+
+            body.append(title, who, when);
+            card.append(badgeBar, thumbWrap, body);
+            card.addEventListener('click', () => openPreview(doc));
+            grid.appendChild(card);
+          });
+        } catch (err) {
+          countPill.textContent = 'Offline';
+          emptyEl.hidden = false;
+          emptyEl.textContent = 'Could not load circulars from backend server.';
+        }
+      }
+
+      document.querySelectorAll('.lib-cat').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          document.querySelectorAll('.lib-cat').forEach((b) => {
+            b.className = b === btn
+              ? 'lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-[13px] font-medium'
+              : 'lib-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container text-[13px] font-medium';
+          });
+          loadLibrary();
+        });
+      });
+
+      sortSelect.addEventListener('change', loadLibrary);
+      searchInput.addEventListener('input', loadLibrary);
+
+      loadLibrary();
+    })();
+  </script>
+</body>
+</html>

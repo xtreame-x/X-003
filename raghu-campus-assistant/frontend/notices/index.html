@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info &amp; Notifications — Raghu Campus Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'success-container': '#D6F5E3',
+        'on-success-container': '#0B4629',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#592D00',
+        'light-primary': '#004349',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary-container': '#CBE4E7',
+        'light-on-secondary-container': '#1D3437',
+        'light-error': '#BA1A1A',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F8FAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#ECEEEE',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#3F484A',
+        'light-outline-variant': '#BFC8C9',
+      },
+      fontFamily: { 'body': ['"Instrument Sans"', 'sans-serif'], 'mono': ['"Red Hat Mono"', 'monospace'] },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/app/assets/motion.css">
+  <script src="/app/assets/motion.js" defer></script>
+  <script src="/app/assets/widgets.js" defer></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body h-dvh flex flex-col overflow-hidden">
+
+  <!-- Shared Clean Header -->
+  <header class="shrink-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-5 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">school</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="rca-serif text-[16px] font-bold text-light-on-surface leading-tight truncate">Raghu Campus Assistant</span>
+          <span class="hidden sm:block text-[11px] text-light-on-surface-variant truncate">Raghu Institute of Science &amp; Technology</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary view" class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 bg-light-surface-container-low p-1 rounded-md border border-light-outline-variant">
+        <a href="/app/student-chat-desktop/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">forum</span>
+          <span>Chatbot</span>
+        </a>
+        <a href="/app/circular-library/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span>
+          <span>Circulars</span>
+        </a>
+        <a href="/app/notices/index.html" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary whitespace-nowrap text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">notifications</span>
+          <span>Info</span>
+          <span data-rca-notice-badge hidden class="rca-notice-dot"></span>
+        </a>
+      </nav>
+
+      <div class="order-2 md:order-3 flex items-center gap-1.5 shrink-0">
+        <button type="button" data-rca-open-complaint class="rca-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-warning-container hover:text-on-warning-container text-[13px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">report_problem</span>
+          <span class="hidden sm:inline">Raise Complaint</span>
+        </button>
+        <a href="/app/staff-docs-desktop/index.html" class="rca-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container hover:opacity-90 text-[13px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+          <span class="hidden sm:inline">Admin Login</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="rca-stage flex-1 min-h-0 max-w-[1400px] w-full mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden rca-clean-scroll">
+    <!-- Left: Live Sudden Notifications -->
+    <section class="lg:col-span-8 flex flex-col gap-3 lg:min-h-0 lg:overflow-hidden">
+      <div class="shrink-0 flex items-center justify-between gap-2">
+        <div>
+          <h1 class="rca-serif text-[24px] font-bold text-light-on-surface leading-tight">Sudden Notices &amp; Alerts</h1>
+          <p class="text-[14px] text-light-on-surface-variant">Latest campus announcements, urgent reminders, and schedule updates.</p>
+        </div>
+        <span id="notice-count" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-[12px] font-semibold shrink-0">…</span>
+      </div>
+
+      <div id="notices-list" class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rca-clean-scroll flex flex-col gap-3 pb-3"></div>
+    </section>
+
+    <!-- Right: Office Info + Complaint Box CTA -->
+    <aside class="lg:col-span-4 flex flex-col gap-3 lg:min-h-0 lg:overflow-y-auto rca-clean-scroll pb-4">
+      <article class="p-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-light-primary">
+          <span class="material-symbols-outlined text-[22px]">support_agent</span>
+          <h2 class="rca-serif text-[19px] font-bold">Campus Office Hours</h2>
+        </div>
+        <div class="text-[14px] text-light-on-surface flex flex-col gap-2 leading-relaxed">
+          <p><strong>Admin Block Desk:</strong> Ground Floor, Mon–Sat, 9:00 AM – 4:30 PM</p>
+          <p><strong>Accounts Counter:</strong> 9:00 AM – 4:00 PM (Lunch 1:00 – 1:30 PM)</p>
+          <p><strong>Scholarship Desk:</strong> Admin Block Ground Floor, 9:00 AM – 4:30 PM</p>
+          <p><strong>Main Gate Security:</strong> Open 24/7 for emergencies</p>
+        </div>
+      </article>
+
+      <article class="p-5 rounded-xl bg-warning-container border border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-on-warning-container">
+          <span class="material-symbols-outlined text-[22px]">report_problem</span>
+          <h2 class="rca-serif text-[19px] font-bold">Facing a Problem?</h2>
+        </div>
+        <p class="text-[14px] text-on-warning-container leading-relaxed">
+          Parents and students can report hostel, bus, fee counter, Wi-Fi, or classroom issues directly to college management anonymously.
+        </p>
+        <button type="button" data-rca-open-complaint class="rca-press w-full py-2.5 rounded-md bg-light-primary text-light-on-primary text-[14px] font-semibold hover:bg-[#0D5C63]">
+          Raise a Complaint
+        </button>
+      </article>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const list = document.getElementById('notices-list');
+      const countEl = document.getElementById('notice-count');
+
+      function fmtDate(iso) {
+        return new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      async function loadNotices() {
+        try {
+          const res = await fetch('/api/notices');
+          const data = await res.json();
+          countEl.textContent = `${data.total} active`;
+          list.innerHTML = '';
+
+          if (!data.items.length) {
+            list.innerHTML = '<div class="p-6 rounded-xl bg-white border border-light-outline-variant text-[15px] text-light-on-surface-variant">No urgent notices right now.</div>';
+            return;
+          }
+
+          data.items.forEach((n, idx) => {
+            const card = document.createElement('article');
+            card.style.setProperty('--rca-i', String(Math.min(idx, 10)));
+            const isUrgent = n.severity === 'urgent';
+            const isWarn = n.severity === 'warning';
+            const tone = isUrgent
+              ? 'bg-light-error-container/50 border-[#E5A39D]'
+              : isWarn
+                ? 'bg-warning-container border-[#E8C59B]'
+                : 'bg-light-surface-container-lowest border-light-outline-variant';
+            card.className = `rca-reveal p-5 rounded-xl border ${tone} flex flex-col gap-2`;
+
+            const top = document.createElement('div');
+            top.className = 'flex flex-wrap items-center justify-between gap-2';
+            const badge = document.createElement('span');
+            badge.className = isUrgent
+              ? 'px-2.5 py-0.5 rounded-full bg-light-error text-white text-[12px] font-bold uppercase'
+              : isWarn
+                ? 'px-2.5 py-0.5 rounded-full bg-[#8C4A00] text-white text-[12px] font-bold uppercase'
+                : 'px-2.5 py-0.5 rounded-full bg-light-primary text-white text-[12px] font-semibold uppercase';
+            badge.textContent = n.severity;
+            const meta = document.createElement('span');
+            meta.className = 'font-mono text-[12px] text-light-on-surface-variant';
+            meta.textContent = `${n.posted_by} · ${fmtDate(n.created_at)}`;
+            top.append(badge, meta);
+
+            const h = document.createElement('h2');
+            h.className = 'rca-serif text-[19px] font-bold text-light-on-surface leading-snug';
+            h.textContent = n.title;
+
+            const p = document.createElement('p');
+            p.className = 'rca-serif text-[16px] text-light-on-surface leading-relaxed';
+            p.textContent = n.message;
+
+            card.append(top, h, p);
+            list.appendChild(card);
+          });
+        } catch (err) {
+          countEl.textContent = 'Offline';
+          list.innerHTML = '<div class="p-6 text-light-error">Could not load notices.</div>';
+        }
+      }
+
+      loadNotices();
+    })();
+  </script>
+</body>
+</html>

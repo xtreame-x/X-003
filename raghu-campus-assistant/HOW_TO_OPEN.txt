@@ -1,0 +1,26 @@
+HOW TO OPEN RAGHU CAMPUS ASSISTANT
+==================================
+
+1. Right-click the zip file -> click "Extract All..." -> click "Extract".
+   (Do NOT double-click inside the zip window — extract it first!)
+
+2. Open the extracted "raghu-campus-assistant" folder.
+
+3. Double-click:  START_APP.bat
+
+   - First time only: wait 1-2 minutes while it installs automatically.
+   - Your web browser will open automatically to:
+     http://127.0.0.1:8000
+   - Keep the black window open while using the app.
+   - To close the app when you're done, just close the black window.
+
+Admin Portal login (default):
+   Username: admin
+   Password: ChangeMe-RaghuStaff-2026!
+
+If Windows shows "Windows protected your PC":
+   Click "More info" -> click "Run anyway".
+
+If it says Python is missing:
+   Download Python from https://www.python.org/downloads/
+   IMPORTANT: Tick "Add Python to PATH" while installing, then double-click START_APP.bat again.

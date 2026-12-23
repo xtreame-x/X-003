@@ -1,0 +1,23 @@
+# Core backend dependencies
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+SQLAlchemy>=2.0.30
+alembic>=1.13.0
+python-multipart>=0.0.9
+python-dotenv>=1.0.0
+bcrypt>=4.1.0
+PyJWT>=2.8.0
+numpy>=1.26.0
+pdfplumber>=0.11.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0
+
+# Optional: uncomment to enable Gemini Embeddings (gemini-embedding-2) & Interactions synthesis (gemini-4-hydrogen)
+# google-genai>=3.8.0
+
+# Optional: uncomment to use PostgreSQL instead of SQLite
+# psycopg[binary]>=3.2.0

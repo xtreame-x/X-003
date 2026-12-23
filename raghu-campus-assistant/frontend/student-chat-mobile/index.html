@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Chatbot Mobile — Raghu Campus Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'success-container': '#D6F5E3',
+        'on-success-container': '#0B4629',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#592D00',
+        'light-primary': '#004349',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary-container': '#CBE4E7',
+        'light-on-secondary-container': '#1D3437',
+        'light-surface': '#F8FAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#ECEEEE',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#3F484A',
+        'light-outline-variant': '#BFC8C9',
+      },
+      borderRadius: { 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      fontFamily: { 'title': ['"Instrument Sans"', 'sans-serif'], 'body': ['"Instrument Sans"', 'sans-serif'] },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+  </style>
+  <link rel="stylesheet" href="/app/assets/motion.css">
+  <script src="/app/assets/motion.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body h-dvh overflow-hidden flex flex-col">
+
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex flex-col gap-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-md text-light-on-surface leading-tight">Raghu Campus Bot</h1>
+          <span class="text-label-sm text-light-on-surface-variant">24/7 Official Circulars · En / తెలుగు</span>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+        <span class="text-label-sm">No PII</span>
+      </span>
+    </div>
+
+    <nav aria-label="View switcher" class="grid grid-cols-3 gap-1 bg-light-surface-container-low p-1 rounded-md border border-light-outline-variant">
+      <a href="/app/student-chat-mobile/index.html" class="flex items-center justify-center gap-1 py-1.5 rounded bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">forum</span>
+        <span class="text-label-md">Chat</span>
+      </a>
+      <a href="/app/circular-library/index.html" class="flex items-center justify-center gap-1 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">picture_as_pdf</span>
+        <span class="text-label-md">Circulars</span>
+      </a>
+      <a href="/app/staff-docs-mobile/index.html" class="flex items-center justify-center gap-1 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">folder_managed</span>
+        <span class="text-label-md">Staff</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="px-4 py-2 bg-light-secondary-container text-light-on-secondary-container flex items-center gap-2">
+    <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">lock</span>
+    <span class="text-body-sm">Anonymous helpdesk. Never enter Aadhaar or passwords.</span>
+  </div>
+
+  <main id="mobile-thread" class="rca-stage flex-1 min-h-0 p-4 flex flex-col gap-4 overflow-y-auto">
+    <div class="flex items-start gap-2.5">
+      <div class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 mt-1">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>
+      </div>
+      <article class="max-w-[85%] p-3.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <p class="text-body-md text-light-on-surface">Ask about fees, timetable, Bonafide/TC, or hostel rules in English, తెలుగు, or Tenglish.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant p-3 flex flex-col gap-2.5">
+    <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+      <button type="button" data-query="Fee last date eppudu?" class="mobile-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <span class="text-label-md">Fee date</span>
+      </button>
+      <button type="button" data-query="Exam timetable eppudu?" class="mobile-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <span class="text-label-md">Exam timetable</span>
+      </button>
+      <button type="button" data-query="Bonafide certificate ela apply cheyali?" class="mobile-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <span class="text-label-md">Bonafide</span>
+      </button>
+      <button type="button" data-query="హాస్టల్ gate closing time?" class="mobile-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <span class="text-label-md">Hostel gate</span>
+      </button>
+      <button type="button" data-query="Bus pass fee entha?" class="mobile-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <span class="text-label-md">Bus pass</span>
+      </button>
+    </div>
+
+    <form id="mobile-form" class="flex items-center gap-2">
+      <input id="mobile-input" type="text" maxlength="1000" placeholder="Ask in English or తెలుగు..." class="flex-1 min-w-0 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary">
+      <button id="m-send-btn" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0 disabled:opacity-50">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+      </button>
+    </form>
+  </footer>
+
+  <script>
+    (function () {
+      const thread = document.getElementById('mobile-thread');
+      const form = document.getElementById('mobile-form');
+      const input = document.getElementById('mobile-input');
+      const sendBtn = document.getElementById('m-send-btn');
+
+      async function pushMsg(q) {
+        const u = document.createElement('div');
+        u.className = 'flex justify-end';
+        const box = document.createElement('div');
+        box.className = 'max-w-[85%] px-3.5 py-2.5 rounded-lg bg-light-primary text-light-on-primary';
+        const p = document.createElement('p');
+        p.className = 'text-body-md';
+        p.textContent = q;
+        box.appendChild(p);
+        u.appendChild(box);
+        thread.appendChild(u);
+
+        const loading = document.createElement('div');
+        loading.className = 'text-body-sm text-light-on-surface-variant px-2';
+        loading.textContent = 'Searching official circulars…';
+        thread.appendChild(loading);
+        thread.scrollTop = thread.scrollHeight;
+        sendBtn.disabled = true;
+
+        try {
+          const resp = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: q }),
+          });
+          loading.remove();
+          const data = await resp.json();
+
+          const b = document.createElement('div');
+          b.className = 'flex items-start gap-2.5';
+          const av = document.createElement('div');
+          av.className = 'w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 mt-1';
+          av.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>';
+
+          const card = document.createElement('article');
+          if (!resp.ok || data.fallback) {
+            card.className = 'max-w-[85%] p-3.5 rounded-lg bg-warning-container border border-light-outline-variant flex flex-col gap-1.5';
+            const title = document.createElement('span');
+            title.className = 'text-label-lg font-semibold text-on-warning-container';
+            title.textContent = data.fallback_headline || 'Please contact the office.';
+            const body = document.createElement('p');
+            body.className = 'text-body-sm text-on-warning-container';
+            body.textContent = data.answer || data.detail || 'Not found in official circulars.';
+            card.append(title, body);
+          } else {
+            card.className = 'max-w-[85%] p-3.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2';
+            const body = document.createElement('p');
+            body.className = 'text-body-md text-light-on-surface';
+            body.textContent = data.answer;
+            card.appendChild(body);
+            if (data.citations && data.citations.length) {
+              const a = document.createElement('a');
+              a.href = data.citations[0].download_url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container self-start text-label-sm';
+              a.textContent = data.citations[0].label;
+              card.appendChild(a);
+            }
+          }
+          b.append(av, card);
+          thread.appendChild(b);
+          thread.scrollTop = thread.scrollHeight;
+        } catch (err) {
+          loading.textContent = 'Could not reach server.';
+        } finally {
+          sendBtn.disabled = false;
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        input.value = '';
+        pushMsg(v);
+      });
+
+      document.querySelectorAll('.mobile-chip').forEach((c) => {
+        c.addEventListener('click', () => pushMsg(c.getAttribute('data-query')));
+      });
+    })();
+  </script>
+</body>
+</html>

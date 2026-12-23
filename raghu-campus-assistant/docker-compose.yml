@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    container_name: raghu-campus-assistant-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8000
+      DATABASE_URL: sqlite:////app/data/campus_assistant.db
+      STORAGE_DIR: /app/data/documents
+    volumes:
+      - campus_data:/app/data
+
+  # Optional PostgreSQL service (switch DATABASE_URL and install psycopg[binary])
+  # db:
+  #   image: postgres:16-alpine
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: raghu_campus
+  #     POSTGRES_USER: campus
+  #     POSTGRES_PASSWORD: change-me-strong-password
+  #   volumes:
+  #     - pg_data:/var/lib/postgresql/data
+
+volumes:
+  campus_data:
+  # pg_data:

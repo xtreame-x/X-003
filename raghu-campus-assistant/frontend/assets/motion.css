@@ -1,0 +1,327 @@
+/* Smooth, brisk, non-rigid motion tokens for Raghu Campus Assistant */
+:root {
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-fast: 120ms;
+  --dur-base: 190ms;
+  --dur-modal: 200ms;
+}
+
+/* Sleek hairline top progress bar for fast-feeling navigation & fetches */
+#rca-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #004349 0%, #0D5C63 55%, #4DB0BA 100%);
+  box-shadow: 0 0 8px rgba(13, 92, 99, 0.35);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 220ms var(--ease-glide), opacity 180ms ease;
+}
+
+#rca-progress.is-active {
+  opacity: 1;
+}
+
+/* Gentle, quick page entrance (never stiff or sluggish) */
+.rca-stage {
+  animation: rcaStageIn var(--dur-base) var(--ease-glide) both;
+  will-change: opacity, transform;
+}
+
+.rca-stage.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 110ms ease-out, transform 110ms ease-out;
+}
+
+@keyframes rcaStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered card / row entrance (capped delay so lists always feel fast) */
+.rca-reveal {
+  animation: rcaRevealIn 210ms var(--ease-glide) both;
+  animation-delay: calc(var(--rca-i, 0) * 28ms);
+}
+
+@keyframes rcaRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chat bubble entrance */
+.rca-msg {
+  animation: rcaMsgIn 185ms var(--ease-glide) both;
+}
+
+@keyframes rcaMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Smooth PDF front-page thumbnail image reveal */
+.rca-img-fade {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-soft), transform 220ms var(--ease-glide);
+}
+
+.rca-img-fade.is-loaded {
+  opacity: 1;
+}
+
+/* Clean shimmer skeleton placeholders */
+.rca-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #E8ECEC;
+  border-radius: 6px;
+}
+
+.rca-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: rcaShimmer 1.05s var(--ease-soft) infinite;
+}
+
+@keyframes rcaShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Soft typing indicator dots for chatbot replies */
+.rca-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.rca-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #0D5C63;
+  opacity: 0.35;
+  animation: rcaDotPulse 950ms ease-in-out infinite;
+}
+
+.rca-dots span:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.rca-dots span:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+@keyframes rcaDotPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Modal smooth open / close transition */
+.rca-backdrop {
+  transition: opacity 150ms var(--ease-soft);
+}
+
+.rca-backdrop[data-state="opening"],
+.rca-backdrop[data-state="closing"] {
+  opacity: 0;
+}
+
+.rca-backdrop[data-state="open"] {
+  opacity: 1;
+}
+
+.rca-dialog {
+  transition: transform var(--dur-modal) var(--ease-glide), opacity 160ms var(--ease-soft);
+}
+
+.rca-backdrop[data-state="opening"] .rca-dialog {
+  opacity: 0;
+  transform: translateY(10px) scale(0.975);
+}
+
+.rca-backdrop[data-state="closing"] .rca-dialog {
+  opacity: 0;
+  transform: translateY(6px) scale(0.985);
+}
+
+.rca-backdrop[data-state="open"] .rca-dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Organic subtle press & hover feedback on interactive controls */
+.rca-press {
+  transition: transform var(--dur-fast) var(--ease-glide), background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow 180ms var(--ease-glide);
+}
+
+.rca-press:active {
+  transform: scale(0.975);
+}
+
+.rca-card-hover {
+  transition: transform 190ms var(--ease-glide), box-shadow 190ms var(--ease-glide), border-color 140ms ease;
+}
+
+.rca-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -12px rgba(0, 67, 73, 0.25);
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .rca-stage,
+  .rca-reveal,
+  .rca-msg,
+  .rca-skeleton::after,
+  .rca-dots span {
+    animation: none !important;
+  }
+  .rca-stage.is-leaving,
+  .rca-backdrop,
+  .rca-dialog,
+  .rca-img-fade,
+  .rca-press,
+  .rca-card-hover,
+  #rca-progress {
+    transition: none !important;
+  }
+}
+
+/* Parent- & student-friendly serif typography and clean document reader */
+.rca-serif {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+.rca-doc-reader {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 1.09rem;
+  line-height: 1.75;
+  color: #191C1D;
+}
+
+.rca-doc-reader h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #004349;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.35;
+}
+
+.rca-doc-reader h3:first-child {
+  margin-top: 0;
+}
+
+.rca-doc-reader p {
+  margin-bottom: 0.7rem;
+}
+
+/* Clickable source verification hovercard inside chatbot replies */
+.rca-cit-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.rca-hovercard {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: min(340px, 82vw);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #BFC8C9;
+  box-shadow: 0 12px 28px -8px rgba(0, 67, 73, 0.28);
+  z-index: 35;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.98);
+  transition: opacity 150ms var(--ease-soft), transform 160ms var(--ease-glide), visibility 150ms;
+  pointer-events: none;
+  text-align: left;
+}
+
+.rca-cit-wrap:hover .rca-hovercard,
+.rca-cit-wrap:focus-within .rca-hovercard,
+.rca-cit-wrap.is-open .rca-hovercard {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.rca-hovercard mark {
+  background-color: #FFECD6;
+  color: #592D00;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+/* Clean scroll container: keeps wheel/touch scrolling while hiding bulky grey right-side scrollbars */
+.rca-clean-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rca-clean-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Urgent notification badge dot */
+.rca-notice-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #BA1A1A;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
