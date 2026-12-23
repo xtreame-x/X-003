@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raghu Campus Assistant — Live Preview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root { --ease-glide: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { height: 100%; overflow: hidden; font-family: "Instrument Sans", sans-serif; background: #F8FAFA; color: #191C1D; }
+    .rca-serif { font-family: "Source Serif 4", Georgia, serif; }
+    .rca-clean-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+    .rca-clean-scroll::-webkit-scrollbar { display: none; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .rca-fade { animation: fadeIn 180ms var(--ease-glide) both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .rca-cit-wrap { position: relative; display: inline-block; }
+    .rca-hc { position: absolute; bottom: calc(100% + 8px); left: 0; width: min(320px, 80vw); padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #BFC8C9; box-shadow: 0 12px 28px -8px rgba(0,67,73,.25); opacity: 0; visibility: hidden; transform: translateY(6px); transition: all 150ms var(--ease-glide); z-index: 30; }
+    .rca-cit-wrap:hover .rca-hc, .rca-cit-wrap:focus-within .rca-hc { opacity: 1; visibility: visible; transform: translateY(0); }
+  </style>
+</head>
+<body class="h-dvh flex flex-col overflow-hidden">
+
+  <!-- Header -->
+  <header class="shrink-0 z-20 bg-white border-b border-[#BFC8C9]">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-[#004349] text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">school</span>
+        </div>
+        <div class="min-w-0">
+          <div class="rca-serif text-[16px] font-bold leading-tight truncate">Raghu Campus Assistant</div>
+          <div class="hidden sm:block text-[11px] text-[#3F484A] truncate">Raghu Institute of Science &amp; Technology · Public Preview</div>
+        </div>
+      </div>
+
+      <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 bg-[#F2F4F4] p-1 rounded-md border border-[#BFC8C9]">
+        <button type="button" data-tab="chat" class="nav-tab flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#004349] text-white text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">forum</span><span>Chatbot</span>
+        </button>
+        <button type="button" data-tab="circulars" class="nav-tab flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[#3F484A] hover:bg-[#ECEEEE] text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">picture_as_pdf</span><span>Circulars</span>
+        </button>
+        <button type="button" data-tab="info" class="nav-tab flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[#3F484A] hover:bg-[#ECEEEE] text-[14px] font-semibold">
+          <span class="material-symbols-outlined text-[17px]">notifications</span><span>Info</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#BA1A1A] text-white leading-none">1</span>
+        </button>
+      </nav>
+
+      <button type="button" id="open-cmp-btn" class="order-2 md:order-3 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#BFC8C9] bg-white hover:bg-[#FFECD6] text-[13px] font-semibold whitespace-nowrap">
+        <span class="material-symbols-outlined text-[16px]">report_problem</span>
+        <span class="hidden sm:inline">Raise Complaint</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle GitHub Pages preview banner -->
+  <div class="shrink-0 px-3 py-1 bg-[#CBE4E7] text-[#1D3437] text-[12px] text-center">
+    Static GitHub Pages Preview · Offline circular search active. For live Gemini AI, PDF uploads &amp; Admin Portal, run <strong>START_APP.bat</strong> or deploy on Render.
+  </div>
+
+  <!-- TAB 1: CHATBOT -->
+  <main id="tab-chat" class="rca-fade flex-1 min-h-0 max-w-[1400px] w-full mx-auto px-2 sm:px-4 py-3 grid grid-cols-1 lg:grid-cols-12 gap-3 overflow-hidden">
+    <aside class="hidden lg:flex lg:col-span-3 flex-col gap-3 min-h-0 overflow-y-auto rca-clean-scroll">
+      <div class="p-4 rounded-xl bg-white border border-[#BFC8C9]">
+        <h2 class="rca-serif text-[17px] font-bold mb-1.5">24/7 Helpdesk</h2>
+        <p class="text-[13px] text-[#3F484A] leading-relaxed">Ask in English, Telugu, or Tenglish. Hover any source pill to check the exact quoted circular line.</p>
+      </div>
+      <div class="flex-1 min-h-0 p-4 rounded-xl bg-white border border-[#BFC8C9] flex flex-col gap-2 overflow-hidden">
+        <h2 class="rca-serif text-[17px] font-bold shrink-0">Active Circulars</h2>
+        <ul id="side-list" class="flex-1 min-h-0 overflow-y-auto rca-clean-scroll flex flex-col gap-1.5"></ul>
+      </div>
+    </aside>
+
+    <section class="lg:col-span-9 h-full min-h-0 rounded-xl bg-white border border-[#BFC8C9] flex flex-col overflow-hidden">
+      <div class="shrink-0 px-4 py-2.5 border-b border-[#BFC8C9] flex items-center justify-between">
+        <div>
+          <h1 class="rca-serif text-[19px] font-bold leading-tight">Campus Office Bot</h1>
+          <div class="text-[12px] text-[#3F484A]">Grounded strictly in 12 sample official circulars</div>
+        </div>
+        <button id="clear-btn" type="button" class="px-3 py-1.5 rounded-md border border-[#BFC8C9] text-[13px] font-medium hover:bg-[#F2F4F4]">New chat</button>
+      </div>
+
+      <div id="thread" class="flex-1 min-h-0 p-4 flex flex-col gap-3.5 overflow-y-auto rca-clean-scroll">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-[#CBE4E7] text-[#1D3437] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[17px]">smart_toy</span></div>
+          <div class="max-w-2xl px-4 py-3 rounded-xl bg-[#F2F4F4] border border-[#BFC8C9] rca-serif text-[16.5px] leading-relaxed">
+            Namaskaram! Ask about tuition fees, exam timetables, Bonafide/TC certificates, hostel rules, library hours, or placements in English, Telugu, or Tenglish.
+          </div>
+        </div>
+      </div>
+
+      <div class="shrink-0 p-3 border-t border-[#BFC8C9] bg-[#F2F4F4] flex flex-col gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto rca-clean-scroll">
+          <button type="button" data-q="Fee last date eppudu?" class="qchip shrink-0 px-3 py-1 rounded-full bg-white border border-[#BFC8C9] text-[13px] hover:bg-[#CBE4E7]">Fee date eppudu?</button>
+          <button type="button" data-q="next exam eppudu" class="qchip shrink-0 px-3 py-1 rounded-full bg-white border border-[#BFC8C9] text-[13px] hover:bg-[#CBE4E7]">Exam timetable</button>
+          <button type="button" data-q="హాస్టల్ gate closing time?" class="qchip shrink-0 px-3 py-1 rounded-full bg-white border border-[#BFC8C9] text-[13px] hover:bg-[#CBE4E7]">హాస్టల్ gate time</button>
+          <button type="button" data-q="How to apply for Bonafide certificate?" class="qchip shrink-0 px-3 py-1 rounded-full bg-white border border-[#BFC8C9] text-[13px] hover:bg-[#CBE4E7]">Bonafide certificate</button>
+          <button type="button" data-q="Library hours entha?" class="qchip shrink-0 px-3 py-1 rounded-full bg-white border border-[#BFC8C9] text-[13px] hover:bg-[#CBE4E7]">Library hours</button>
+          <button type="button" data-q="Bus pass cost entha?" class="qchip shrink-0 px-3 py-1 rounded-full bg-white border border-[#BFC8C9] text-[13px] hover:bg-[#CBE4E7]">Bus pass (unknown)</button>
+        </div>
+        <form id="chat-form" class="flex gap-2">
+          <input id="chat-input" type="text" placeholder="Ask in English, తెలుగు, or Tenglish..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-md bg-white border border-[#BFC8C9] text-[15px] focus:outline-none focus:border-[#004349]">
+          <button type="submit" class="px-4 py-2.5 rounded-md bg-[#004349] text-white text-[14px] font-semibold">Ask</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB 2: CIRCULARS LIBRARY -->
+  <main id="tab-circulars" hidden class="rca-fade flex-1 min-h-0 max-w-[1500px] w-full mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3 overflow-hidden">
+    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto rca-clean-scroll">
+        <button data-cat="All" class="ccat px-3.5 py-1.5 rounded-full bg-[#004349] text-white text-[13px] font-medium">All</button>
+        <button data-cat="Fees" class="ccat px-3.5 py-1.5 rounded-full bg-[#ECEEEE] text-[#3F484A] text-[13px] font-medium">Fees</button>
+        <button data-cat="Timetable" class="ccat px-3.5 py-1.5 rounded-full bg-[#ECEEEE] text-[#3F484A] text-[13px] font-medium">Timetable</button>
+        <button data-cat="Certificates" class="ccat px-3.5 py-1.5 rounded-full bg-[#ECEEEE] text-[#3F484A] text-[13px] font-medium">Certificates</button>
+        <button data-cat="Hostel" class="ccat px-3.5 py-1.5 rounded-full bg-[#ECEEEE] text-[#3F484A] text-[13px] font-medium">Hostel</button>
+        <button data-cat="General" class="ccat px-3.5 py-1.5 rounded-full bg-[#ECEEEE] text-[#3F484A] text-[13px] font-medium">General</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="c-search" type="search" placeholder="Search circulars..." class="w-48 sm:w-64 px-3 py-1.5 rounded-md border border-[#BFC8C9] text-[14px]">
+        <select id="c-sort" class="px-3 py-1.5 rounded-md border border-[#BFC8C9] text-[14px]"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+      </div>
+    </div>
+    <div id="c-grid" class="flex-1 min-h-0 overflow-y-auto rca-clean-scroll grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-4"></div>
+  </main>
+
+  <!-- TAB 3: INFO & NOTICES -->
+  <main id="tab-info" hidden class="rca-fade flex-1 min-h-0 max-w-[1300px] w-full mx-auto px-3 sm:px-5 py-4 overflow-y-auto rca-clean-scroll grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <section class="lg:col-span-8 flex flex-col gap-3">
+      <h1 class="rca-serif text-[24px] font-bold">Sudden Notices &amp; Alerts</h1>
+      <div class="p-5 rounded-xl bg-[#FFDAD6]/50 border border-[#E5A39D]">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#BA1A1A] text-white text-[11px] font-bold uppercase">Urgent</span>
+        <h2 class="rca-serif text-[19px] font-bold mt-2">Even Semester Tuition Fee Reminder</h2>
+        <p class="rca-serif text-[16px] mt-1">Tuition fee payment without late fine closes on 15 January 2026. Pay via the student portal or Accounts Counter (9:00 AM – 4:00 PM).</p>
+      </div>
+      <div class="p-5 rounded-xl bg-[#FFECD6] border border-[#E8C59B]">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#8C4A00] text-white text-[11px] font-bold uppercase">Warning</span>
+        <h2 class="rca-serif text-[19px] font-bold mt-2">Exam Fee Registration Closing Soon</h2>
+        <p class="rca-serif text-[16px] mt-1">B.Tech II-II &amp; III-II regular exam registration without late fine ends on 20 January 2026.</p>
+      </div>
+      <div class="p-5 rounded-xl bg-white border border-[#BFC8C9]">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#004349] text-white text-[11px] font-bold uppercase">Info</span>
+        <h2 class="rca-serif text-[19px] font-bold mt-2">Pongal Vacation Schedule</h2>
+        <p class="rca-serif text-[16px] mt-1">Classes remain closed from 12 January to 17 January 2026. Regular classwork resumes on 19 January 2026.</p>
+      </div>
+    </section>
+    <aside class="lg:col-span-4 flex flex-col gap-3">
+      <div class="p-5 rounded-xl bg-white border border-[#BFC8C9]">
+        <h2 class="rca-serif text-[19px] font-bold mb-2">Campus Office Hours</h2>
+        <p class="text-[14px] leading-relaxed"><strong>Admin Block:</strong> Mon–Sat, 9:00 AM – 4:30 PM<br><strong>Accounts Counter:</strong> 9:00 AM – 4:00 PM<br><strong>Scholarship Desk:</strong> Ground Floor, 9:00 AM – 4:30 PM</p>
+      </div>
+      <div class="p-5 rounded-xl bg-[#FFECD6] border border-[#BFC8C9]">
+        <h2 class="rca-serif text-[19px] font-bold mb-1.5">Facing a Problem?</h2>
+        <p class="text-[14px] mb-3">Report hostel, fee, exam, Wi-Fi, or campus issues to management.</p>
+        <button type="button" onclick="document.getElementById('cmp-modal').hidden=false" class="w-full py-2.5 rounded-md bg-[#004349] text-white text-[14px] font-semibold">Raise a Complaint</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Reader Modal -->
+  <div id="pv-modal" hidden class="fixed inset-0 z-40 bg-black/55 flex items-center justify-center p-3">
+    <div class="w-full max-w-3xl max-h-[90dvh] rounded-xl bg-white border border-[#BFC8C9] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#BFC8C9] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="pv-title" class="rca-serif text-[21px] font-bold truncate"></h2>
+          <p id="pv-meta" class="text-[13px] text-[#3F484A]"></p>
+        </div>
+        <button id="pv-close" class="p-1.5 rounded-md hover:bg-[#ECEEEE]"><span class="material-symbols-outlined text-[22px]">close</span></button>
+      </div>
+      <div id="pv-body" class="p-6 sm:p-8 overflow-y-auto rca-clean-scroll rca-serif text-[17.5px] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Complaint Modal (preview) -->
+  <div id="cmp-modal" hidden class="fixed inset-0 z-40 bg-black/55 flex items-center justify-center p-3">
+    <form id="cmp-form" class="w-full max-w-md p-6 rounded-xl bg-white border border-[#BFC8C9] flex flex-col gap-3">
+      <div class="flex justify-between items-start"><h2 class="rca-serif text-[21px] font-bold text-[#004349]">Raise a Complaint</h2><button type="button" onclick="document.getElementById('cmp-modal').hidden=true"><span class="material-symbols-outlined">close</span></button></div>
+      <p class="text-[13px] text-[#3F484A]">In the full FastAPI app, genuine complaints submit anonymously and suspicious ones trigger Gmail OTP verification.</p>
+      <div id="cmp-status" hidden class="p-3 rounded-lg text-[13px]"></div>
+      <input id="cmp-subj" required placeholder="Subject..." class="px-3 py-2 rounded-md border border-[#BFC8C9] text-[14px]">
+      <textarea id="cmp-desc" required rows="3" placeholder="Describe the issue and location..." class="px-3 py-2 rounded-md border border-[#BFC8C9] text-[14px]"></textarea>
+      <button type="submit" class="py-2.5 rounded-md bg-[#004349] text-white text-[14px] font-semibold">Submit (Preview)</button>
+    </form>
+  </div>
+
+  <script>
+    const DOCS = [
+      { id: '1', title: 'Examination Fee Circular - January 2026', cat: 'Fees', by: 'Examination Branch', date: '2026-12-22 09:42', keys: ['exam fee', 'supplementary', 'supply', 'hall ticket'], text: 'Regular semester examination fee for all B.Tech II-II and III-II students is Rs. 1,500 per semester. Without late fine, payment closes on 20 January 2026. With a late fine of Rs. 200, accepted until 24 January 2026; with Rs. 1,000 fine until 28 January 2026. Supplementary: Rs. 500 (1 subject), Rs. 750 (2), Rs. 1,000 (3), Rs. 1,500 (4+).' },
+      { id: '2', title: 'Academic Calendar - Even Semester 2026', cat: 'Timetable', by: 'Academic Section', date: '2026-12-21 16:10', keys: ['calendar', 'pongal', 'vacation', 'holiday', 'attendance'], text: 'Classwork resumes on 02 January 2026. Pongal vacation is observed from 12 January 2026 to 17 January 2026; classes reopen on 19 January 2026. Mid-1 examinations run from 06 to 08 February 2026. Minimum 75% aggregate attendance is required.' },
+      { id: '3', title: 'Central Library Hours & Borrowing Rules', cat: 'General', by: 'Central Library Desk', date: '2026-12-19 11:45', keys: ['library', 'book', 'borrow', 'overdue'], text: 'Central Library is open 8:30 AM to 7:00 PM on working days and 9:00 AM to 4:00 PM on Saturdays (until 9:00 PM during exam weeks). Borrow up to 4 books for 14 days. Overdue fine is Rs. 2 per book per day.' },
+      { id: '4', title: 'Fee Schedule Circular 2026-27', cat: 'Fees', by: 'Accounts Section', date: '2026-12-18 09:30', keys: ['fee', 'tuition', 'late', 'fine', 'ఫిజు', 'ఫీజు'], text: 'Even semester tuition fee due without fine is 15 January 2026. With a late fine of Rs. 500, payment is accepted until 25 January 2026 at the Accounts Counter (9:00 AM – 4:00 PM) or student portal. UPI, net banking, and DD accepted.' },
+      { id: '5', title: 'Student ID Card & Duplicate Issue Procedure', cat: 'Certificates', by: 'Academic Section', date: '2026-12-16 14:05', keys: ['id card', 'duplicate', 'lost'], text: 'Submit the Duplicate ID Request Form at the Academic Section with the Rs. 250 payment receipt from Accounts Counter and one passport-size photo. Replacement cards are issued within 4 working days.' },
+      { id: '6', title: 'B.Tech Regular Semester Exam Timetable', cat: 'Timetable', by: 'Examination Branch', date: '2026-12-15 10:15', keys: ['exam', 'timetable', 'next', 'పరీక్ష', 'practical', 'lab'], text: 'B.Tech II-II and III-II Regular Semester Theory Exams begin on 19 February 2026 (9:30 AM – 12:30 PM). Practical laboratory exams run from 10 February to 16 February 2026. Hall tickets are issued 3 working days before exams.' },
+      { id: '7', title: 'Hostel Mess Menu Schedule - Dec 2026', cat: 'Hostel', by: 'Hostel Warden Office', date: '2026-12-14 08:50', keys: ['mess', 'food', 'menu', 'biryani', 'breakfast', 'dinner'], text: 'Wednesday dinner features special biryani (separate veg and non-veg counters). Sunday breakfast includes masala dosa (8:00 AM – 9:30 AM). Mess feedback meetings are held on the first Saturday of every month.' },
+      { id: '8', title: 'Semester Revaluation & Recounting Circular', cat: 'Fees', by: 'Examination Branch', date: '2026-12-12 15:30', keys: ['revaluation', 'recounting', 'photocopy', 'script'], text: 'Applications stay open for 7 calendar days after results. Recounting fee is Rs. 300 per subject, revaluation is Rs. 1,000 per subject, and photocopy of answer script is Rs. 500 per subject.' },
+      { id: '9', title: 'Bonafide & Transfer Certificate Guide', cat: 'Certificates', by: 'Academic Section', date: '2026-12-10 11:00', keys: ['bonafide', 'certificate', 'tc', 'transfer', 'బోనఫైడ్'], text: 'Submit the Bonafide request form at the Academic Section with your College ID card copy (issued in 2 working days). Transfer Certificates require a signed No Dues form and are processed within 5 working days.' },
+      { id: '10', title: 'Campus Placement Training & Orientation Notice', cat: 'General', by: 'Training & Placement Cell', date: '2026-12-08 12:00', keys: ['placement', 'training', 'coding', 'dsa', 'internship'], text: 'Pre-placement aptitude and DSA training for B.Tech III-II begins on 22 January 2026 in Auditorium Hall B. Office hours: Mon–Fri, 9:30 AM – 4:30 PM, Block C Second Floor.' },
+      { id: '11', title: 'Anti-Ragging & Campus Safety Notice 2026', cat: 'General', by: 'Academic Section', date: '2026-12-02 10:00', keys: ['ragging', 'safety', 'security', 'emergency'], text: 'Zero-tolerance anti-ragging policy across campus, hostels, and transit routes. Report concerns confidentially to any faculty member, Anti-Ragging coordinator, or Warden. 24/7 Security Desk at Main Gate Pavilion.' },
+      { id: '12', title: 'Hostel Rules & Curfew Handbook 2025-26', cat: 'Hostel', by: 'Hostel Warden Office', date: '2026-11-28 14:20', keys: ['hostel', 'curfew', 'gate', 'closing', 'outing', 'హాస్టల్'], text: 'Hostel main gate closes at 8:30 PM on working days and 9:00 PM on Sundays. Outing passes require warden approval before 5:00 PM. Quiet study hours: 9:30 PM – 6:00 AM. Mess: Breakfast 7:30–8:45 AM, Lunch 12:30–2:00 PM, Dinner 7:30–9:00 PM.' },
+    ];
+
+    // Tabs
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-tab').forEach((b) => {
+          b.className = b === btn
+            ? 'nav-tab flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#004349] text-white text-[14px] font-semibold'
+            : 'nav-tab flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[#3F484A] hover:bg-[#ECEEEE] text-[14px] font-semibold';
+        });
+        document.getElementById('tab-chat').hidden = t !== 'chat';
+        document.getElementById('tab-circulars').hidden = t !== 'circulars';
+        document.getElementById('tab-info').hidden = t !== 'info';
+      });
+    });
+
+    function openDoc(doc) {
+      document.getElementById('pv-title').textContent = doc.title;
+      document.getElementById('pv-meta').textContent = `${doc.cat} · Uploaded by ${doc.by} · ${doc.date}`;
+      document.getElementById('pv-body').textContent = doc.text;
+      document.getElementById('pv-modal').hidden = false;
+    }
+    document.getElementById('pv-close').onclick = () => { document.getElementById('pv-modal').hidden = true; };
+    document.getElementById('pv-modal').onclick = (e) => { if (e.target.id === 'pv-modal') e.target.hidden = true; };
+    document.getElementById('open-cmp-btn').onclick = () => { document.getElementById('cmp-modal').hidden = false; };
+
+    // Sidebar list
+    const side = document.getElementById('side-list');
+    DOCS.forEach((d) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.className = 'w-full text-left p-2 rounded bg-[#F2F4F4] hover:bg-[#CBE4E7] text-[13px] truncate';
+      b.textContent = d.title;
+      b.onclick = () => openDoc(d);
+      li.appendChild(b); side.appendChild(li);
+    });
+
+    // Circulars gallery
+    let activeCat = 'All';
+    function renderGallery() {
+      const q = document.getElementById('c-search').value.trim().toLowerCase();
+      const sort = document.getElementById('c-sort').value;
+      let items = DOCS.filter((d) => (activeCat === 'All' || d.cat === activeCat) && (!q || d.title.toLowerCase().includes(q) || d.text.toLowerCase().includes(q)));
+      items = items.slice().sort((a, b) => sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+      const grid = document.getElementById('c-grid'); grid.innerHTML = '';
+      items.forEach((d) => {
+        const card = document.createElement('button');
+        card.className = 'text-left rounded-xl bg-white border border-[#BFC8C9] hover:border-[#004349] overflow-hidden flex flex-col';
+        card.innerHTML = `<div class="px-3.5 py-2 bg-[#F2F4F4] border-b border-[#BFC8C9] flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full bg-[#004349] text-white text-[12px] font-semibold">${d.cat}</span><span class="font-mono text-[11px] text-[#3F484A]">${d.date}</span></div><div class="p-4 flex-1 flex flex-col gap-2"><h3 class="rca-serif text-[18px] font-bold leading-snug">${d.title}</h3><p class="rca-serif text-[14.5px] text-[#3F484A] line-clamp-4 leading-relaxed">${d.text}</p><div class="mt-auto pt-2 flex justify-between text-[12px] text-[#3F484A]"><span>By ${d.by}</span><span class="text-[#004349] font-semibold">Read →</span></div></div>`;
+        card.onclick = () => openDoc(d);
+        grid.appendChild(card);
+      });
+    }
+    document.querySelectorAll('.ccat').forEach((b) => b.onclick = () => {
+      activeCat = b.getAttribute('data-cat');
+      document.querySelectorAll('.ccat').forEach((x) => x.className = x === b ? 'ccat px-3.5 py-1.5 rounded-full bg-[#004349] text-white text-[13px] font-medium' : 'ccat px-3.5 py-1.5 rounded-full bg-[#ECEEEE] text-[#3F484A] text-[13px] font-medium');
+      renderGallery();
+    });
+    document.getElementById('c-search').oninput = renderGallery;
+    document.getElementById('c-sort').onchange = renderGallery;
+    renderGallery();
+
+    // Chatbot offline search
+    const thread = document.getElementById('thread');
+    function answer(q) {
+      const l = q.toLowerCase();
+      if (/^(hi+|hlo+|hello+|hey+|namaste|namaskaram|thanks?|bye+)\b/.test(l.trim())) {
+        return { text: 'Namaskaram! Ask me about tuition fees, exam timetables, Bonafide/TC certificates, hostel rules, library timings, or placements.', doc: null, fallback: false };
+      }
+      if (/aadhaar|aadhar|password|roll number|my attendance|ఆధార్/.test(l)) {
+        return { text: 'Please contact the office. I cannot access personal records or accept Aadhaar numbers. Visit Admin Block Ground Floor (9:00 AM – 4:30 PM).', doc: null, fallback: true };
+      }
+      const match = DOCS.find((d) => d.keys.some((k) => l.includes(k)));
+      if (match) return { text: match.text, doc: match, fallback: false };
+      return { text: 'Please contact the office. This topic is not covered in the current official circulars (Admin Block Ground Floor, 9:00 AM – 4:30 PM).', doc: null, fallback: true };
+    }
+    function send(q) {
+      const u = document.createElement('div'); u.className = 'flex justify-end';
+      const ub = document.createElement('div'); ub.className = 'max-w-[85%] px-4 py-2.5 rounded-xl bg-[#004349] text-white text-[15.5px]'; ub.textContent = q;
+      u.appendChild(ub); thread.appendChild(u);
+      const r = answer(q);
+      const b = document.createElement('div'); b.className = 'flex items-start gap-2.5';
+      const av = document.createElement('div'); av.className = 'w-8 h-8 rounded-full bg-[#CBE4E7] text-[#1D3437] flex items-center justify-center shrink-0'; av.innerHTML = '<span class="material-symbols-outlined text-[17px]">smart_toy</span>';
+      const card = document.createElement('div');
+      card.className = r.fallback ? 'max-w-2xl p-4 rounded-xl bg-[#FFECD6] border border-[#E8C59B] text-[#592D00] text-[15px]' : 'max-w-2xl p-4 rounded-xl bg-[#F2F4F4] border border-[#BFC8C9] flex flex-col gap-2.5';
+      const p = document.createElement('p'); p.className = 'rca-serif text-[16.5px] leading-relaxed'; p.textContent = r.text; card.appendChild(p);
+      if (r.doc) {
+        const cw = document.createElement('div'); cw.className = 'rca-cit-wrap';
+        const pill = document.createElement('button'); pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CBE4E7] text-[#1D3437] text-[13px] font-medium'; pill.textContent = `Source: ${r.doc.title}`;
+        pill.onclick = () => openDoc(r.doc);
+        const hc = document.createElement('div'); hc.className = 'rca-hc';
+        hc.innerHTML = `<div class="text-[12px] font-bold text-[#004349] mb-1">${r.doc.title}</div><p class="rca-serif text-[13px] leading-relaxed">“${r.doc.text.slice(0, 180)}…”</p>`;
+        cw.append(pill, hc); card.appendChild(cw);
+      }
+      b.append(av, card); thread.appendChild(b); thread.scrollTop = thread.scrollHeight;
+    }
+    document.getElementById('chat-form').onsubmit = (e) => { e.preventDefault(); const i = document.getElementById('chat-input'); const v = i.value.trim(); if (!v) return; i.value = ''; send(v); };
+    document.querySelectorAll('.qchip').forEach((b) => b.onclick = () => send(b.getAttribute('data-q')));
+    document.getElementById('clear-btn').onclick = () => { thread.innerHTML = ''; };
+
+    // Complaint preview
+    document.getElementById('cmp-form').onsubmit = (e) => {
+      e.preventDefault();
+      const st = document.getElementById('cmp-status');
+      const desc = document.getElementById('cmp-desc').value.trim();
+      const isShort = desc.length < 25 || /asdf|prank|test|fake/i.test(desc);
+      st.hidden = false;
+      if (isShort) {
+        st.className = 'p-3 rounded-lg text-[13px] bg-[#FFECD6] text-[#592D00]';
+        st.textContent = 'This complaint looks vague/flagged. In the full app, you would be asked to confirm and verify with a Gmail OTP before submitting.';
+      } else {
+        st.className = 'p-3 rounded-lg text-[13px] bg-[#D6F5E3] text-[#0B4629]';
+        st.textContent = 'Preview OK! This genuine complaint would submit anonymously with a CMP-2026-XXXX tracking code.';
+        e.target.reset();
+      }
+    };
+  </script>
+</body>
+</html>
